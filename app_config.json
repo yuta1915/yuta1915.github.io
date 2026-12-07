@@ -2,5 +2,5 @@
   "note": "ゲーム『襷 -Pass it on-』が読む。minVersion より古いバージョンは「アップデートしてください」と出て、遊べなくなる。ふだんは上げない(セーブがこわれるような大事な直しのときだけ)。message は、そのときに出す文。surveyUrl は、お客様アンケート(Google フォーム)のアドレス。1.0.4 から、ゲームの中にアンケートのお願いとボタンが出る。やめるときは \"\" にする",
   "minVersion": "1.0.0",
   "message": "",
-  "surveyUrl": "https://docs.google.com/forms/d/e/1FAIpQLScDrM6l9QleftmTEu-gi6rH8fUOHgstHmhFW2fDbneJadvxPw/viewform"
+  "surveyUrl": "https://docs.google.com/forms/d/e/1FAIpQLScDrM6l9QleftmTEu-gi6rH8fUOHgstHmhFW2fDbneJadvxPw/viewform?v=1.1.0"
 }
