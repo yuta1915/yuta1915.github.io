@@ -9,6 +9,8 @@
 <meta property="og:title" content="清掃シミュレーター 攻略ガイド">
 <meta property="og:description" content="金沢の用水をきれいにする清掃ゲームの遊び方と攻略。ステージ・キャラ・道具データを完全掲載。">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://yuta1915.github.io/seisou-guide/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230a5a74'/%3E%3Cpath d='M14 58 q12-10 24 0 t24 0 t24 0' stroke='%239feaff' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3Cpath d='M14 74 q12-10 24 0 t24 0 t24 0' stroke='%2335c4dc' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
  --deep:#03202f;--deep2:#06344a;--teal:#0a5a74;--aqua:#35c4dc;--foam:#eafcff;--muted:#b9dcea;
@@ -113,28 +115,100 @@ footer{margin-top:90px;padding:44px 0 54px;border-top:1px solid var(--line);back
 .note{font-size:13px;color:#8fb9ca}
 @media(max-width:900px){.grid3,.flow,.hero-stats{grid-template-columns:repeat(2,1fr)}.stage-hero,.calc,.grid2{grid-template-columns:1fr}.rank-grid{grid-template-columns:repeat(2,1fr)}.nav nav{display:none}}
 @media(max-width:560px){.grid3,.flow,.hero-stats{grid-template-columns:1fr}.hero{padding-top:64px}section{padding-top:56px}.card{padding:22px}th,td{padding:12px}}
+
+/* ===== v2: プレイ導線と演出 ===== */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--aqua),var(--green),var(--gold));z-index:80;box-shadow:0 0 12px rgba(53,196,220,.8)}
+.nav .play-nav{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:999px;font-weight:900;color:#43300a;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 8px 22px rgba(242,193,78,.35),inset 0 1px 0 #fff8;transition:.2s;white-space:nowrap}
+.nav .play-nav:hover{transform:translateY(-1px);text-decoration:none;box-shadow:0 12px 28px rgba(242,193,78,.5)}
+.nav nav{margin-left:0}
+.hero{padding:64px 0 84px;text-align:left}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center}
+.hero h1{margin:20px 0 12px;background-size:200% 100%;animation:titleShine 7s ease-in-out infinite}
+@keyframes titleShine{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.hero .lead{margin:0;max-width:620px}
+.hero-cta{justify-content:flex-start;margin-top:32px;align-items:center}
+.btn-play{position:relative;display:inline-flex;align-items:center;gap:12px;padding:20px 42px;border-radius:999px;font-size:clamp(20px,3vw,26px);font-weight:900;letter-spacing:.05em;color:#43300a;background:linear-gradient(180deg,#ffe97a,#f2c14e 55%,#e8a91c);box-shadow:0 8px 0 #9a6b0d,0 24px 48px rgba(242,193,78,.4),inset 0 2px 0 #fff;transition:.18s}
+.btn-play:hover{transform:translateY(-3px);text-decoration:none;box-shadow:0 11px 0 #9a6b0d,0 32px 56px rgba(242,193,78,.55),inset 0 2px 0 #fff}
+.btn-play:active{transform:translateY(4px);box-shadow:0 3px 0 #9a6b0d,0 14px 30px rgba(242,193,78,.4)}
+.btn-play .tri{width:0;height:0;border-left:16px solid #43300a;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.btn-play:after{content:"";position:absolute;inset:-6px;border-radius:999px;border:2px solid rgba(255,223,138,.75);animation:pulseRing 2.2s ease-out infinite;pointer-events:none}
+@keyframes pulseRing{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.09,1.22)}}
+.play-note{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.play-note span{font-size:13px;font-weight:800;color:#c9f5ff;border:1px solid var(--line);background:rgba(255,255,255,.06);padding:5px 13px;border-radius:999px}
+.hero-stats{margin:40px 0 0;max-width:none}
+.stat{transition:.25s}.stat:hover{transform:translateY(-4px);border-color:rgba(242,193,78,.55)}
+/* おためしプレイ（携帯フレーム） */
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.phone{position:relative;width:min(340px,86vw);aspect-ratio:340/540;border-radius:44px;padding:12px;background:linear-gradient(160deg,#1b3a4d,#081c2a);border:1px solid rgba(151,225,245,.35);box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.03),0 0 90px rgba(53,196,220,.22);transform:rotate(2deg);transition:transform .5s ease}
+.phone:hover{transform:rotate(0deg) translateY(-6px)}
+.phone:before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:96px;height:22px;border-radius:12px;background:#081c2a;z-index:3}
+#demo{width:100%;height:100%;display:block;border-radius:34px;touch-action:none;cursor:pointer;background:#06344a}
+.demo-cap{font-size:13.5px;font-weight:800;color:var(--muted);text-align:center}
+.demo-cap b{color:var(--gold2)}
+/* 地区ティッカー */
+.ticker{overflow:hidden;border-block:1px solid var(--line);background:rgba(3,32,47,.6);padding:13px 0;position:relative;z-index:1}
+.ticker-track{display:flex;gap:44px;width:max-content;animation:tick 30s linear infinite;font-weight:900;letter-spacing:.14em;color:#9fd8ec;white-space:nowrap}
+.ticker-track span b{color:var(--gold2);margin-right:10px}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* カードの質感 */
+.card{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.card:hover{transform:translateY(-5px);border-color:rgba(151,225,245,.5);box-shadow:0 32px 70px rgba(0,0,0,.45)}
+.stage-visual:before{background-size:180% 180%;animation:stageFlow 9s ease-in-out infinite}
+@keyframes stageFlow{0%,100%{background-position:0% 0%}50%{background-position:100% 100%}}
+.stage-play{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:14px 28px;border-radius:999px;font-weight:900;color:#43300a;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 6px 0 #9a6b0d,0 16px 34px rgba(242,193,78,.35);transition:.18s}
+.stage-play:hover{transform:translateY(-2px);text-decoration:none}
+.stage-play:active{transform:translateY(3px);box-shadow:0 2px 0 #9a6b0d}
+/* 最終CTA */
+.final-cta{margin-top:90px;position:relative;overflow:hidden;border-radius:30px;padding:64px 28px;text-align:center;background:linear-gradient(160deg,rgba(13,96,128,.9),rgba(4,42,63,.95));border:1px solid rgba(151,225,245,.4);box-shadow:var(--shadow)}
+.final-cta:before{content:"";position:absolute;inset:-40% -10% auto;height:420px;background:radial-gradient(ellipse 560px 220px at 50% 0%,rgba(242,193,78,.28),transparent 65%);pointer-events:none}
+.final-cta h2{position:relative;margin:0 0 12px}
+.final-cta p{position:relative;color:var(--muted);max-width:640px;margin:0 auto 30px}
+.final-cta .btn-play{position:relative}
+/* 固定プレイバー */
+#playBar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:70;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 22px;border-radius:999px;background:rgba(3,32,47,.86);backdrop-filter:blur(14px);border:1px solid rgba(242,193,78,.5);box-shadow:0 24px 60px rgba(0,0,0,.55);transition:transform .45s cubic-bezier(.2,.9,.25,1.15);max-width:calc(100vw - 24px)}
+#playBar.show{transform:translate(-50%,0)}
+#playBar .pb-text{font-weight:900;color:#fff;white-space:nowrap;font-size:15px}
+#playBar .pb-text small{display:block;color:var(--muted);font-weight:700;font-size:12px}
+#playBar a{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:900;color:#43300a;background:linear-gradient(180deg,#ffe97a,#f2c14e);box-shadow:0 5px 0 #9a6b0d;white-space:nowrap;transition:.15s}
+#playBar a:hover{text-decoration:none;transform:translateY(-1px)}
+#playBar a:active{transform:translateY(3px);box-shadow:0 1px 0 #9a6b0d}
+body{padding-bottom:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+@media(max-width:1020px){.hero-grid{grid-template-columns:1fr;gap:48px}.hero{text-align:center}.hero .lead{margin-inline:auto}.hero-cta,.play-note{justify-content:center}}
+@media(max-width:900px){.nav .play-nav{padding:9px 16px}}
+@media(max-width:560px){.hero{padding-top:44px}.btn-play{width:100%;justify-content:center;padding:19px 24px}.hero-cta .btn{width:100%;justify-content:center}#playBar .pb-text{display:none}#playBar{padding:8px}#playBar a{padding:15px 34px;font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
 <canvas id="bubbles" aria-hidden="true"></canvas>
 <header><div class="nav">
  <a class="logo" href="#top"><span class="logo-mark"></span>清掃シミュレーター</a>
+ <a class="play-nav" href="https://yuta1915.github.io/seisou-game/">▶ 今すぐプレイ</a>
  <nav><a href="#how">遊び方</a><a href="#stages">ステージ</a><a href="#chars">キャラ</a><a href="#shop">ショップ</a><a href="#calc">性能計算機</a><a href="#points">ポイント</a><a href="#faq">FAQ</a></nav>
 </div></header>
 <main id="top">
- <div class="hero"><div class="wrap">
+ <div class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
   <span class="eyebrow">KANAZAWA WATERWAYS GUIDE</span>
   <h1>清掃シミュレーター<br>攻略ガイド</h1>
-  <p class="lead">流れてくるゴミを拾い、泥と障害物をかわして、金沢の用水をきれいにしよう。ステージ・キャラ・道具の実データを、遊ぶ前に全部チェックできる攻略サイトです。</p>
-  <div class="hero-cta"><a class="btn btn-gold" href="#how">遊び方を見る</a><a class="btn btn-ghost" href="#calc">性能計算機を試す</a></div>
+  <p class="lead">流れてくるゴミを拾い、泥と障害物をかわして、金沢の用水をきれいにしよう。ブラウザ版はそのまま携帯で遊べます。ステージ・キャラ・道具の実データも、遊ぶ前に全部チェックできます。</p>
+  <div class="hero-cta"><a class="btn-play" href="https://yuta1915.github.io/seisou-game/"><span class="tri" aria-hidden="true"></span>今すぐプレイ</a><a class="btn btn-ghost" href="#how">遊び方を見る</a></div>
+  <div class="play-note"><span>無料</span><span>インストール不要</span><span>携帯・パソコン対応</span><span>指でなぞって操作</span></div>
   <div class="hero-stats">
-   <div class="stat"><b>8</b><span>金沢の地区ステージ</span></div>
-   <div class="stat"><b>5</b><span>清掃員キャラ</span></div>
+   <div class="stat"><b data-count="8">8</b><span>金沢の地区ステージ</span></div>
+   <div class="stat"><b data-count="5">5</b><span>清掃員キャラ</span></div>
    <div class="stat"><b>6＋4</b><span>道具と強化アイテム</span></div>
-   <div class="stat"><b>60秒</b><span>基本の制限時間</span></div>
+   <div class="stat"><b><span data-count="60">60</span>秒</b><span>基本の制限時間</span></div>
   </div>
- </div></div>
+  </div>
+  <div class="phone-wrap">
+   <div class="phone"><canvas id="demo" width="316" height="516" aria-label="おためしプレイ。指やマウスでキャラを動かしてゴミを拾えます"></canvas></div>
+   <p class="demo-cap">これは<b>おためしプレイ</b>。指やマウスでキャラを動かしてゴミを拾ってみよう。<br>本編は「今すぐプレイ」から。</p>
+  </div>
+ </div></div></div>
+ <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,38 C180,72 360,4 560,30 C760,56 920,74 1120,38 C1260,14 1360,22 1440,38 L1440,70 L0,70 Z" fill="rgba(53,196,220,.14)"/></svg>
 
  <section id="how"><div class="wrap">
@@ -222,11 +296,26 @@ footer{margin-top:90px;padding:44px 0 54px;border-top:1px solid var(--line);back
   <details class="reveal"><summary>キャラはどうやって解放されますか</summary><p>ハイスコアで解放されます。ヒーローは300点、ボランティアは600点、ロボ清掃員は1000点。作業員と麦わら農家は最初から使えます。</p></details>
   <details class="reveal"><summary>急流ラッシュと横うねりへの対処は</summary><p>ステージ5以降は警告のあと急流ラッシュが来ます。画面端に寄りすぎず、中央付近で左右どちらにも動ける位置を保つのが安全です。横うねりのあるステージ3・4・7・8では、ゴミの落下位置が左右に揺れるので、真下ではなく揺れの先を読んで待ちましょう。</p></details>
   <details class="reveal"><summary>道具の効果はキャラを変えるとどうなりますか</summary><p>道具の加算はキャラ性能の上に足されます。たとえば速さは「5×キャラ倍率＋道具ぶん」。速いヒーローに速さの道具を付けても、幅の広い麦わら農家に幅の道具を付けても、キャラの個性はそのまま残ります。上の性能計算機で組み合わせを試せます。</p></details>
+   <details class="reveal"><summary>どこで遊べますか。お金はかかりますか</summary><p>ブラウザ版は無料で、インストールも登録も不要です。携帯でもパソコンでも、<a href="https://yuta1915.github.io/seisou-game/">こちらから今すぐプレイ</a>できます。ポイントや装備はそのブラウザに保存されます。</p></details>
+ </div></section>
+
+ <section style="padding-top:10px"><div class="wrap">
+  <div class="final-cta reveal">
+   <h2>金沢の水辺が、待っている。</h2>
+   <p>香林坊の昼から上辰巳の深夜まで、全8地区。コンボをつないでフィーバーを起こし、水質きれい度100%を目指そう。</p>
+   <a class="btn-play" href="https://yuta1915.github.io/seisou-game/"><span class="tri" aria-hidden="true"></span>今すぐプレイ</a>
+   <div class="play-note" style="justify-content:center"><span>無料</span><span>インストール不要</span><span>携帯・パソコン対応</span></div>
+  </div>
  </div></section>
 </main>
+<div id="playBar" role="complementary" aria-label="ゲームへのリンク">
+ <span class="pb-text">清掃シミュレーター<small>無料・インストール不要</small></span>
+ <a href="https://yuta1915.github.io/seisou-game/">▶ 今すぐプレイ</a>
+</div>
 <footer><div class="wrap">
  <strong style="color:#fff">清掃シミュレーター 攻略ガイド</strong>
  <p>金沢の用水をきれいにする清掃ゲームの解説・攻略サイトです。ステージ、キャラ、道具、強化、スコア計算の数値はゲーム内のデータに基づいています。</p>
+ <p><a class="stage-play" href="https://yuta1915.github.io/seisou-game/">▶ ブラウザ版を今すぐプレイ</a></p>
  <p class="note">※ ゲームのアップデートにより、数値や仕様が変わる場合があります。最終的な表示はゲーム内をご確認ください。</p>
 </div></footer>
 <script>
@@ -283,7 +372,7 @@ function showStage(i){
  const s=STAGES[i];
  panel.innerHTML='<article class="card stage-hero reveal in"><div class="stage-visual" style="--stage-bg:'+s.bg+'"><div class="district">STAGE '+s.n+'｜'+s.district+'</div><h3>'+s.name+'</h3><div><span class="pill gold">'+s.diff+'</span> <span class="pill">目標 '+s.target+'点</span></div></div>'+
  '<div class="stage-body"><p>'+s.sub+'</p><dl class="kv"><dt>場所</dt><dd>'+s.loc+'</dd><dt>制限時間</dt><dd>'+s.time+'秒</dd><dt>落下速度</dt><dd>'+s.speed+'</dd><dt>泥の割合</dt><dd>'+s.mud+'</dd><dt>障害物の割合</dt><dd>'+s.obs+'</dd><dt>ギミック</dt><dd>'+s.gimmick+'</dd></dl>'+
- '<div class="tip"><strong>攻略：</strong>'+s.tip+'</div><p style="margin-top:16px"><strong style="color:#fff">用水豆知識</strong><br>'+s.trivia+'</p></div></article>';
+ '<div class="tip"><strong>攻略：</strong>'+s.tip+'</div><a class="stage-play" href="https://yuta1915.github.io/seisou-game/">▶ ゲームでこの地区に挑戦する</a><p style="margin-top:16px"><strong style="color:#fff">用水豆知識</strong><br>'+s.trivia+'</p></div></article>';
 }
 STAGES.forEach((s,i)=>{const b=document.createElement('button');b.className='tab';b.textContent=s.n+'. '+s.district;b.onclick=()=>showStage(i);tabs.appendChild(b);});
 showStage(0);
@@ -342,6 +431,134 @@ for(let i=0;i<46;i++)bubbles.push({x:Math.random(),y:Math.random(),r:1.5+Math.ra
   ctx.beginPath();ctx.arc(x-b.r*.35,y-b.r*.35,b.r*.28,0,6.29);ctx.fillStyle='rgba(255,255,255,.65)';ctx.fill();});
  requestAnimationFrame(draw);
 })(0);
+
+// 地区ティッカー
+(function(){
+ const names=['香林坊','長町','金沢駅・武蔵','ひがし茶屋街','犀川下流','泉野・野田','兼六園・小立野','上辰巳'];
+ const html=names.map((n,i)=>'<span><b>STAGE '+(i+1)+'</b>'+n+'</span>').join('');
+ document.getElementById('tickerTrack').innerHTML=html+html;
+})();
+// スクロール進捗と固定プレイバー
+(function(){
+ const bar=document.getElementById('progress'),pb=document.getElementById('playBar');
+ function onScroll(){
+  const h=document.documentElement,max=h.scrollHeight-innerHeight;
+  bar.style.width=(max>0?scrollY/max*100:0)+'%';
+  pb.classList.toggle('show',scrollY>620);
+ }
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+// 数字カウントアップ
+(function(){
+ const els=document.querySelectorAll('[data-count]');
+ const io2=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;io2.unobserve(e.target);
+  const goal=+e.target.dataset.count,t0=performance.now();
+  (function step(t){const k=Math.min(1,(t-t0)/900);e.target.textContent=Math.round(goal*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step);})(t0);
+ }),{threshold:.5});
+ els.forEach(el=>io2.observe(el));
+})();
+// おためしプレイ（ヒーローの携帯画面）
+(function(){
+ const cv=document.getElementById('demo');if(!cv)return;
+ const c=cv.getContext('2d'),W=cv.width,H=cv.height;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let px=W/2,targetX=W/2,score=0,combo=0,comboT=0,items=[],bub=[],spawnT=0,last=0,playing=false,manual=0,flash=0;
+ for(let i=0;i<26;i++)bub.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3.4,s:14+Math.random()*30});
+ function spawn(){
+  const r=Math.random();
+  const kind=r<.62?'trash':r<.76?'box':r<.86?'star':r<.95?'mud':'rock';
+  items.push({kind,x:34+Math.random()*(W-68),y:-26,vy:120+Math.random()*70,rot:Math.random()*6.28,vr:(Math.random()-.5)*2.4});
+ }
+ function rr(x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+ function drawItem(it){
+  c.save();c.translate(it.x,it.y);c.rotate(Math.sin(it.rot)*.35);
+  if(it.kind==='trash'){c.fillStyle='#f4fbff';rr(-11,-13,22,26,6);c.fill();c.fillStyle='#35c4dc';rr(-11,-13,22,8,4);c.fill();c.fillStyle='#0a5a74';c.font='900 11px sans-serif';c.textAlign='center';c.fillText('10',0,9);}
+  else if(it.kind==='box'){c.fillStyle='#d99a4e';rr(-15,-12,30,24,4);c.fill();c.strokeStyle='#9a6b2d';c.lineWidth=2.4;c.beginPath();c.moveTo(-15,-3);c.lineTo(15,-3);c.moveTo(0,-12);c.lineTo(0,12);c.stroke();}
+  else if(it.kind==='star'){c.shadowColor='#ffd94d';c.shadowBlur=16;c.fillStyle='#ffd94d';c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rad=i%2?8:17;c[i?'lineTo':'moveTo'](Math.cos(a)*rad,Math.sin(a)*rad);}c.closePath();c.fill();}
+  else if(it.kind==='mud'){c.fillStyle='#6e4f2a';c.beginPath();c.ellipse(0,0,19,13,0,0,6.29);c.fill();c.fillStyle='#8a683c';c.beginPath();c.ellipse(-5,-3,8,5,0,0,6.29);c.fill();}
+  else{c.strokeStyle='rgba(255,90,90,.9)';c.lineWidth=2.4;c.beginPath();c.arc(0,0,21,0,6.29);c.stroke();c.fillStyle='#7d93a5';c.beginPath();c.moveTo(-14,10);c.lineTo(-9,-8);c.lineTo(4,-14);c.lineTo(15,-2);c.lineTo(12,11);c.closePath();c.fill();c.fillStyle='#a9bfd0';c.beginPath();c.moveTo(-9,-8);c.lineTo(4,-14);c.lineTo(6,-2);c.lineTo(-4,2);c.closePath();c.fill();}
+  c.restore();
+ }
+ function drawChar(t){
+  const y=H-92+Math.sin(t/280)*3;
+  c.save();c.translate(px,y);
+  c.fillStyle='rgba(255,255,255,.28)';c.beginPath();c.ellipse(0,44,34,9,0,0,6.29);c.fill();
+  c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=2;c.beginPath();c.ellipse(0,44,20+Math.sin(t/300)*4,6,0,0,6.29);c.stroke();
+  // 体（作業服）
+  c.fillStyle='#2a7fd4';rr(-17,2,34,38,13);c.fill();
+  c.fillStyle='#ffd94d';rr(-17,20,34,7,3);c.fill();
+  // 腕とあみ
+  c.strokeStyle='#ffd9b3';c.lineWidth=8;c.lineCap='round';
+  c.beginPath();c.moveTo(14,12);c.lineTo(30,26);c.stroke();
+  c.strokeStyle='#c9a15a';c.lineWidth=4;c.beginPath();c.moveTo(28,24);c.lineTo(44,2);c.stroke();
+  c.strokeStyle='#eafcff';c.lineWidth=3;c.beginPath();c.arc(48,-8,15,0,6.29);c.stroke();
+  c.strokeStyle='rgba(234,252,255,.55)';c.lineWidth=1.4;
+  c.beginPath();c.moveTo(36,-16);c.lineTo(60,0);c.moveTo(60,-16);c.lineTo(36,0);c.stroke();
+  // 頭と帽子
+  c.fillStyle='#ffd9b3';c.beginPath();c.arc(0,-12,16,0,6.29);c.fill();
+  c.fillStyle='#2a7fd4';c.beginPath();c.arc(0,-15,16,Math.PI,0);c.fill();rr(-19,-17,38,6,3);c.fill();
+  c.fillStyle='#17303c';c.beginPath();c.arc(-5.5,-10,2.1,0,6.29);c.arc(5.5,-10,2.1,0,6.29);c.fill();
+  c.strokeStyle='#17303c';c.lineWidth=2;c.beginPath();c.arc(0,-4,5,.25,Math.PI-.25);c.stroke();
+  c.fillStyle='rgba(255,150,170,.75)';c.beginPath();c.arc(-11,-4,3.6,0,6.29);c.arc(11,-4,3.6,0,6.29);c.fill();
+  c.restore();
+ }
+ function frame(t){
+  if(!playing)return;
+  const dt=Math.min(.05,(t-last)/1000||0);last=t;
+  // 背景: 用水
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0d6e96');g.addColorStop(.55,'#0a5a74');g.addColorStop(1,'#06344a');
+  c.fillStyle=g;c.fillRect(0,0,W,H);
+  // 光の筋
+  c.save();c.globalAlpha=.13;c.fillStyle='#c9f5ff';
+  for(let i=0;i<3;i++){const x=40+i*110+Math.sin(t/1600+i)*16;c.beginPath();c.moveTo(x,0);c.lineTo(x+34,0);c.lineTo(x-26,H);c.lineTo(x-70,H);c.closePath();c.fill();}
+  c.restore();
+  // 両岸
+  c.fillStyle='#14532d';c.fillRect(0,0,20,H);c.fillRect(W-20,0,20,H);
+  c.fillStyle='#1d7a44';for(let y=8;y<H;y+=34){c.beginPath();c.arc(10,y+Math.sin(t/500+y)*2,11,0,6.29);c.arc(W-10,y+16,11,0,6.29);c.fill();}
+  // 流れの線
+  c.strokeStyle='rgba(190,240,255,.35)';c.lineWidth=2.4;c.lineCap='round';
+  for(let i=0;i<7;i++){const x=44+i*40,y=((t/9+i*97)%(H+70))-35;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+7,y+16,x,y+34);c.stroke();}
+  // 泡
+  bub.forEach(b=>{b.y-=b.s*dt;if(b.y<-6){b.y=H+6;b.x=26+Math.random()*(W-52);}c.beginPath();c.arc(b.x,b.y,b.r,0,6.29);c.strokeStyle='rgba(200,245,255,.55)';c.lineWidth=1.2;c.stroke();});
+  // 生成と移動
+  spawnT-=dt;if(spawnT<=0){spawn();spawnT=.62+Math.random()*.5;}
+  if(manual>0)manual-=dt;
+  else{const good=items.filter(i=>i.kind!=='mud'&&i.kind!=='rock'&&i.y<H-130).sort((a,b)=>b.y-a.y)[0];if(good)targetX=good.x;}
+  px+=(targetX-px)*Math.min(1,dt*9);px=Math.max(34,Math.min(W-34,px));
+  comboT-=dt;if(comboT<=0)combo=0;
+  const cy=H-92;
+  items=items.filter(it=>{
+   it.y+=it.vy*dt;it.rot+=it.vr*dt;
+   if(Math.abs(it.y-cy)<40&&Math.abs(it.x-px)<42){
+    if(it.kind==='mud'||it.kind==='rock'){combo=0;flash=.35;}
+    else{combo++;comboT=2.5;score+=(it.kind==='star'?50:it.kind==='box'?20:10)*Math.min(4,1+Math.floor(combo/5));}
+    return false;
+   }
+   return it.y<H+34;
+  });
+  items.forEach(drawItem);
+  drawChar(t);
+  if(flash>0){flash-=dt;c.fillStyle='rgba(255,80,80,'+(flash*.5)+')';c.fillRect(0,0,W,H);}
+  // HUD
+  c.fillStyle='rgba(3,32,47,.72)';rr(14,34,128,44,14);c.fill();
+  c.fillStyle='#9fd8ec';c.font='800 11px sans-serif';c.textAlign='left';c.fillText('スコア',26,52);
+  c.fillStyle='#fff';c.font='900 22px sans-serif';c.fillText(score,26,74);
+  if(combo>=2){c.fillStyle='rgba(3,32,47,.72)';rr(W-128,34,114,44,14);c.fill();c.fillStyle='#ffd94d';c.font='900 19px sans-serif';c.textAlign='center';c.fillText(combo+' コンボ',W-71,63);}
+  c.fillStyle='rgba(234,252,255,.92)';c.font='800 12.5px sans-serif';c.textAlign='center';
+  c.fillText(manual>0?'その調子！':'指やマウスで動かせるよ',W/2,H-26);
+  requestAnimationFrame(frame);
+ }
+ function setX(clientX){const r=cv.getBoundingClientRect();targetX=(clientX-r.left)/r.width*W;manual=2.6;}
+ cv.addEventListener('pointermove',e=>setX(e.clientX));
+ cv.addEventListener('pointerdown',e=>setX(e.clientX));
+ const io3=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting&&!playing){playing=true;last=performance.now();requestAnimationFrame(frame);}
+  else if(!e.isIntersecting)playing=false;
+ }),{threshold:.15});
+ if(reduced){playing=true;frame(performance.now());playing=false;}
+ else io3.observe(cv);
+})();
 </script>
 </body>
 </html>
