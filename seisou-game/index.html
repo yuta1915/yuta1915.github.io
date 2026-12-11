@@ -4,13 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#06314a">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>清掃シミュレーター | 金沢の用水をきれいにしよう</title>
 <meta name="description" content="金沢の用水を舞台にした2D清掃ゲーム。ゴミを拾って水質きれい度を上げよう。携帯ブラウザでそのまま遊べます。">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#04263c;font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:#eaf7ff;overscroll-behavior:none}
+html,body{margin:0;padding:0;min-height:100%;overflow-x:hidden;background:#04263c;font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:#eaf7ff}
+body.playing{position:fixed;inset:0;width:100%;overflow:hidden;overscroll-behavior:none}
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;z-index:5}
+.screen{position:relative;width:100%;min-height:100vh;min-height:100dvh;display:none;flex-direction:column;align-items:center;padding:max(14px,env(safe-area-inset-top)) 14px calc(max(14px,env(safe-area-inset-bottom)) + 54px);touch-action:pan-y;z-index:5}
 .btn,.backBtn,.choice,.iconBtn,.card{touch-action:manipulation}
 #btnCharNext{position:sticky;bottom:max(12px,env(safe-area-inset-bottom));z-index:6;flex:none;margin-bottom:6px}
 .screen.on{display:flex;animation:fadeIn .45s ease both}
@@ -94,6 +96,7 @@ a.btn{display:block;text-decoration:none}
 .resultStats b{font-size:24px;display:block}
 .trivia{width:min(640px,100%);margin-top:4px}
 .note{font-size:13px;color:#a9d9ef;text-align:center;line-height:1.6}
+.ver{font-size:12px;color:rgba(190,230,250,.55);text-align:center;margin-top:10px;letter-spacing:.08em}
 @media (max-height:560px){.title{font-size:40px;margin-top:0}.btn{padding:12px 28px}.menuBtns{gap:10px}}
 @media (max-width:600px){.grid.chars{grid-template-columns:repeat(2,1fr);gap:10px}.grid.chars .card{padding:10px}.grid.chars .card canvas{width:82px!important;height:102px!important}.grid.chars .card h3{font-size:16px}.grid.chars .card p{font-size:12px;line-height:1.45}.grid.stages{grid-template-columns:1fr}.grid.shop{grid-template-columns:1fr}}
 </style>
@@ -116,6 +119,7 @@ a.btn{display:block;text-decoration:none}
   </div>
   <div class="pointsBar" id="menuPoints"></div>
   <p class="note">指でなぞってキャラを動かそう。ゴミを拾って、水質きれい度を上げよう！</p>
+  <div class="ver">ver.2026-12-11b</div>
   <div class="spacer"></div>
 </div>
 
@@ -275,7 +279,7 @@ updateSoundBtn();
 
 /* ===== 画面遷移 ===== */
 let currentScreen="scrMenu";
-function show(id){document.querySelectorAll(".screen").forEach(el=>{el.classList.toggle("on",el.id===id);if(el.id===id)el.scrollTop=0;});currentScreen=id;$("hud").classList.remove("on");$("pauseBtn").style.display="none";}
+function show(id){document.body.classList.remove("playing");document.querySelectorAll(".screen").forEach(el=>el.classList.toggle("on",el.id===id));currentScreen=id;$("hud").classList.remove("on");$("pauseBtn").style.display="none";window.scrollTo(0,0);}
 document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>{sfx.click();renderMenu();show("scrMenu");}));
 function pointsHTML(){return `<span class="pill">クイズポイント <b>${S.quizPt} pt</b></span><span class="pill">ゲームポイント <b>${S.gamePt} pt</b></span><span class="pill">ハイスコア <b>${S.high}</b></span>`;}
 function renderMenu(){$("menuPoints").innerHTML=pointsHTML();}
@@ -501,7 +505,7 @@ function finishQuiz(){
 const cv=$("cv"),ctx=cv.getContext("2d");
 let VW=0,VH=0,DPR=1;
 function resize(){DPR=Math.min(window.devicePixelRatio||1,2);VW=window.innerWidth;VH=window.innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
-window.addEventListener("resize",resize);resize();
+window.addEventListener("resize",resize);window.addEventListener("orientationchange",()=>setTimeout(resize,120));if(window.visualViewport)window.visualViewport.addEventListener("resize",resize);resize();
 
 let G=null; // ゲーム状態
 let bgStage=STAGES[0],bgTime=0;
@@ -521,6 +525,8 @@ function startGame(stageIndex){
    surgeT:11,surgeWarn:0,surgeActive:0,shake:0,flash:0,flashColor:"255,60,60",goalShown:false,paused:false,over:false};
  bgStage=st;
  document.querySelectorAll(".screen").forEach(el=>el.classList.remove("on"));
+ G.py=VH-Math.max(118,VH*.16);
+ document.body.classList.add("playing");window.scrollTo(0,0);resize();G.px=clamp(G.px,44,VW-44);G.targetX=G.px;G.py=VH-Math.max(118,VH*.16);
  currentScreen="game";$("hud").classList.add("on");$("pauseBtn").style.display="block";$("pauseBtn").textContent="一時停止";
  updateHud();showCenter("3");
 }
@@ -532,10 +538,16 @@ $("pauseBtn").addEventListener("click",()=>{
 });
 /* 入力 */
 let dragging=false;
-cv.addEventListener("pointerdown",e=>{dragging=true;if(G)G.targetX=e.clientX;audio();});
+function gameInputX(x){if(currentScreen==="game"&&G&&!G.over){dragging=true;G.targetX=x;audio();}}
+window.addEventListener("pointerdown",e=>{if(e.target.closest&&e.target.closest("button,a"))return;gameInputX(e.clientX);});
 window.addEventListener("pointermove",e=>{if(dragging&&G)G.targetX=e.clientX;});
 window.addEventListener("pointerup",()=>dragging=false);
 window.addEventListener("pointercancel",()=>dragging=false);
+/* 古いiOS等pointerイベントが不安定な環境向けのtouchフォールバック */
+window.addEventListener("touchstart",e=>{if(currentScreen!=="game")return;if(e.target.closest&&e.target.closest("button,a"))return;const t=e.touches[0];if(t)gameInputX(t.clientX);},{passive:true});
+window.addEventListener("touchmove",e=>{if(currentScreen==="game"&&dragging&&G){const t=e.touches[0];if(t)G.targetX=t.clientX;}},{passive:true});
+window.addEventListener("touchend",()=>dragging=false);
+window.addEventListener("touchcancel",()=>dragging=false);
 window.addEventListener("keydown",e=>{if(G)G.keys[e.key.toLowerCase()]=true;if(["arrowleft","arrowright"," "].includes(e.key.toLowerCase()))e.preventDefault();});
 window.addEventListener("keyup",e=>{if(G)G.keys[e.key.toLowerCase()]=false;});
 /* ゲーム中だけスクロールを止める。メニュー等の画面では指スクロールで下のボタンへ届くようにする */
@@ -599,10 +611,10 @@ function collect(e){
  popup(x,y-16,"+"+pts,pts>=60?"#ffd94d":"#ffffff",pts>=60?38:27);
  if(!G.goalShown&&G.score>=G.st.target){G.goalShown=true;showCenter("★ 目標達成！ ★","#7dffb0");sfx.good();setTimeout(()=>{if(G&&!G.paused&&G.phase==="play")hideCenter();},1200);}
 }
-function updateGame(dt){
+function updateGame(dt,rawDt){
  if(!G||G.paused||G.over)return;
  if(G.phase==="count"){
-  G.countT+=dt;const n=3-Math.floor(G.countT);
+  G.countT+=Math.min(rawDt||dt,1);const n=3-Math.floor(G.countT);
   if(G.countT<3){const label=String(n);if($("centerMsg").textContent!==label){showCenter(label);sfx.count(false);}}
   else{G.phase="play";showCenter("スタート！","#7dffb0");sfx.count(true);setTimeout(()=>{if(G&&G.phase==="play"&&!G.paused)hideCenter();},650);}
   return;
@@ -853,9 +865,9 @@ function drawGame(){
 let lastT=performance.now();
 function loop(now){
  requestAnimationFrame(loop);
- let dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+ const rawDt=Math.max(0,(now-lastT)/1000);let dt=Math.min(.05,rawDt);lastT=now;
  bgTime+=dt;
- if(G&&currentScreen==="game"){if(G.shake>0)G.shake=Math.max(0,G.shake-dt*1.6);if(G.flash>0)G.flash=Math.max(0,G.flash-dt*1.8);updateGame(dt);}
+ if(G&&currentScreen==="game"){if(G.shake>0)G.shake=Math.max(0,G.shake-dt*1.6);if(G.flash>0)G.flash=Math.max(0,G.flash-dt*1.8);updateGame(dt,rawDt);}
  drawBackground(dt);
  if(G&&currentScreen==="game")drawGame();
  // パーティクルとポップアップ
