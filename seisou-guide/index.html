@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>清掃シミュレーター 攻略ガイド｜金沢の水辺を取り戻そう</title>
+<meta name="description" content="清掃シミュレーターの公式攻略ガイド。遊び方、金沢8地区ステージ攻略、キャラ図鑑、ショップ道具・強化アイテム、ポイントの稼ぎ方、ランク条件まで。">
+<meta name="theme-color" content="#04283c">
+<meta property="og:title" content="清掃シミュレーター 攻略ガイド">
+<meta property="og:description" content="金沢の用水をきれいにする清掃ゲームの遊び方と攻略。ステージ・キャラ・道具データを完全掲載。">
+<meta property="og:type" content="website">
+<style>
+:root{
+ --deep:#03202f;--deep2:#06344a;--teal:#0a5a74;--aqua:#35c4dc;--foam:#eafcff;--muted:#b9dcea;
+ --gold:#f2c14e;--gold2:#ffdf8a;--green:#35d99a;--pink:#ff7aa8;--card:rgba(8,52,74,.72);
+ --line:rgba(151,225,245,.22);--shadow:0 24px 60px rgba(0,0,0,.35);--radius:22px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;color:var(--foam);
+ background:linear-gradient(180deg,#04283c 0%,#063a54 34%,#052f47 62%,#031c2b 100%);line-height:1.75;overflow-x:hidden}
+a{color:var(--gold2);text-decoration:none}a:hover{text-decoration:underline}
+::selection{background:var(--gold);color:#17303c}
+#bubbles{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.75}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(3,32,47,.78);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:22px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.04em;color:#fff;white-space:nowrap}
+.logo-mark{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 8%,#9feaff 24%,#1599bd 58%,#075a7d 100%);box-shadow:0 0 0 3px rgba(255,255,255,.14),0 8px 22px rgba(0,0,0,.35);position:relative}
+.logo-mark:after{content:"";position:absolute;left:7px;right:7px;bottom:8px;height:8px;border-radius:50%;border-top:3px solid rgba(255,255,255,.85)}
+.nav nav{display:flex;gap:18px;margin-left:auto;font-size:14px;font-weight:700;flex-wrap:wrap;justify-content:flex-end}
+.nav nav a{color:var(--muted)}.nav nav a:hover{color:#fff;text-decoration:none}
+main{position:relative;z-index:1}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.hero{position:relative;padding:92px 0 74px;text-align:center;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-30% -10% auto;height:620px;background:
+ radial-gradient(ellipse 520px 240px at 22% 18%,rgba(89,220,245,.30),transparent 65%),
+ radial-gradient(ellipse 620px 280px at 82% 8%,rgba(242,193,78,.20),transparent 62%),
+ radial-gradient(ellipse 800px 340px at 50% 88%,rgba(53,217,154,.16),transparent 65%);pointer-events:none}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border:1px solid rgba(242,193,78,.55);border-radius:999px;color:var(--gold2);font-size:13px;font-weight:800;letter-spacing:.16em;background:rgba(242,193,78,.08)}
+h1{margin:22px auto 10px;font-size:clamp(44px,8vw,92px);line-height:1.08;letter-spacing:.02em;font-weight:900;
+ background:linear-gradient(180deg,#fff 18%,#c9f5ff 52%,#62d7ef 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 10px 28px rgba(0,0,0,.35))}
+.hero .lead{max-width:760px;margin:14px auto 0;color:var(--muted);font-size:clamp(16px,2.4vw,20px)}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:900;border:1px solid transparent;transition:.22s;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.btn:hover{transform:translateY(-2px);text-decoration:none}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#43300a}
+.btn-ghost{background:rgba(255,255,255,.07);border-color:var(--line);color:#fff}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:920px;margin:48px auto 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 10px;backdrop-filter:blur(8px)}
+.stat b{display:block;font-size:30px;line-height:1.15;color:#fff}.stat span{font-size:13px;color:var(--muted);font-weight:700}
+.wave{display:block;width:100%;height:70px;margin-bottom:-1px}
+section{padding:76px 0 10px}
+.sec-head{max-width:820px;margin-bottom:34px}
+.sec-kicker{color:var(--gold);font-weight:900;letter-spacing:.22em;font-size:13px}
+h2{font-size:clamp(30px,4.6vw,46px);line-height:1.25;margin:8px 0 10px;color:#fff}
+.sec-head p{color:var(--muted);margin:0}
+.grid{display:grid;gap:18px}.grid3{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:repeat(2,1fr)}
+.card{background:linear-gradient(165deg,rgba(13,76,105,.82),rgba(5,42,63,.86));border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 10px;font-size:21px;color:#fff}.card p{color:var(--muted);margin:0}
+.icon-badge{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;margin-bottom:16px;background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.04));border:1px solid var(--line)}
+.icon-badge svg{width:38px;height:38px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:step}
+.step{position:relative;padding-top:34px}.step:before{counter-increment:step;content:counter(step);position:absolute;top:18px;right:20px;font-size:44px;font-weight:900;color:rgba(151,225,245,.18)}
+kbd{display:inline-block;min-width:34px;text-align:center;padding:3px 9px;border-radius:8px;background:#eafcff;color:#07344a;font-family:inherit;font-weight:900;box-shadow:0 3px 0 #8fc9da}
+table{width:100%;border-collapse:collapse;overflow:hidden}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:rgba(4,38,56,.78);box-shadow:var(--shadow)}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid rgba(151,225,245,.13);vertical-align:top;white-space:nowrap}
+th{background:rgba(10,90,116,.65);color:#fff;font-size:14px;letter-spacing:.04em}
+td{color:var(--muted)}td:first-child{color:#fff;font-weight:800}tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:900;background:rgba(53,196,220,.16);color:#aeefff;border:1px solid rgba(53,196,220,.35)}
+.pill.gold{background:rgba(242,193,78,.15);color:var(--gold2);border-color:rgba(242,193,78,.45)}
+.pill.green{background:rgba(53,217,154,.14);color:#9ff5d2;border-color:rgba(53,217,154,.4)}
+.pill.red{background:rgba(255,122,168,.14);color:#ffc2d6;border-color:rgba(255,122,168,.4)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tab{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--muted);padding:10px 18px;border-radius:999px;font:inherit;font-weight:900;cursor:pointer;transition:.2s}
+.tab:hover{color:#fff;transform:translateY(-1px)}.tab.active{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#43300a;border-color:transparent}
+.stage-hero{display:grid;grid-template-columns:1.25fr .75fr;gap:0;overflow:hidden;padding:0}
+.stage-visual{min-height:300px;position:relative;padding:30px;display:flex;flex-direction:column;justify-content:flex-end}
+.stage-visual:before{content:"";position:absolute;inset:0;background:var(--stage-bg);opacity:.95}
+.stage-visual:after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(180deg,transparent,rgba(2,24,36,.82))}
+.stage-visual>*{position:relative;z-index:1}
+.stage-visual .district{font-size:15px;font-weight:900;letter-spacing:.18em;color:var(--gold2)}
+.stage-visual h3{font-size:clamp(26px,4vw,40px);line-height:1.3;margin:4px 0}
+.stage-body{padding:28px}.stage-body p{color:var(--muted)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:8px 18px;margin-top:16px}.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:900;color:#fff;text-align:right}
+.tip{margin-top:18px;padding:16px 18px;border-left:4px solid var(--gold);background:rgba(242,193,78,.09);border-radius:0 14px 14px 0;color:#ffeec0}
+.char-card{position:relative;overflow:hidden}.char-card:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:var(--char)}
+.char-top{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.avatar{width:72px;height:72px;flex:0 0 72px}
+.bar-row{display:grid;grid-template-columns:86px 1fr 54px;gap:10px;align-items:center;font-size:13px;color:var(--muted);margin-top:8px}
+.bar{height:9px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--aqua),var(--green))}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.toolbar .spacer{flex:1}.toolbar label{font-size:14px;color:var(--muted);font-weight:800}
+select{font:inherit;font-weight:800;color:#07344a;background:#eafcff;border:0;border-radius:12px;padding:11px 14px;max-width:100%}
+.item-card{position:relative;overflow:hidden;transition:.22s}.item-card:hover{transform:translateY(-4px)}
+.item-card:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--item)}
+.item-top{display:flex;gap:16px;align-items:center}.item-icon{width:76px;height:76px;flex:0 0 76px;border-radius:20px;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.28),rgba(255,255,255,.05) 62%);border:1px solid var(--line)}
+.item-icon svg{width:58px;height:58px}
+.price{font-size:26px;font-weight:900;color:var(--gold2)}
+.effect-list{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:7px}.effect-list li{color:#c9f5ff;font-weight:800}
+.effect-list li:before{content:"＋";color:var(--green);margin-right:7px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.calc-result{background:linear-gradient(160deg,rgba(242,193,78,.18),rgba(10,90,116,.55));border:1px solid rgba(242,193,78,.45);border-radius:var(--radius);padding:28px}
+.big-num{font-size:clamp(34px,5vw,54px);font-weight:900;line-height:1.15;color:#fff}
+.formula{color:var(--muted);font-weight:700}.formula b{color:#fff}
+.field{margin-bottom:16px}.field label{display:block;font-weight:900;margin-bottom:7px;color:#fff}.field select{width:100%}
+.rank-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rank{text-align:center;padding:26px 14px}.rank b{display:block;font-size:58px;line-height:1}
+details{background:rgba(8,52,74,.72);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:900;color:#fff}details p{color:var(--muted);margin:10px 0 0}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
+footer{margin-top:90px;padding:44px 0 54px;border-top:1px solid var(--line);background:rgba(2,24,36,.72);color:var(--muted);position:relative;z-index:1}
+.note{font-size:13px;color:#8fb9ca}
+@media(max-width:900px){.grid3,.flow,.hero-stats{grid-template-columns:repeat(2,1fr)}.stage-hero,.calc,.grid2{grid-template-columns:1fr}.rank-grid{grid-template-columns:repeat(2,1fr)}.nav nav{display:none}}
+@media(max-width:560px){.grid3,.flow,.hero-stats{grid-template-columns:1fr}.hero{padding-top:64px}section{padding-top:56px}.card{padding:22px}th,td{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="bubbles" aria-hidden="true"></canvas>
+<header><div class="nav">
+ <a class="logo" href="#top"><span class="logo-mark"></span>清掃シミュレーター</a>
+ <nav><a href="#how">遊び方</a><a href="#stages">ステージ</a><a href="#chars">キャラ</a><a href="#shop">ショップ</a><a href="#calc">性能計算機</a><a href="#points">ポイント</a><a href="#faq">FAQ</a></nav>
+</div></header>
+<main id="top">
+ <div class="hero"><div class="wrap">
+  <span class="eyebrow">KANAZAWA WATERWAYS GUIDE</span>
+  <h1>清掃シミュレーター<br>攻略ガイド</h1>
+  <p class="lead">流れてくるゴミを拾い、泥と障害物をかわして、金沢の用水をきれいにしよう。ステージ・キャラ・道具の実データを、遊ぶ前に全部チェックできる攻略サイトです。</p>
+  <div class="hero-cta"><a class="btn btn-gold" href="#how">遊び方を見る</a><a class="btn btn-ghost" href="#calc">性能計算機を試す</a></div>
+  <div class="hero-stats">
+   <div class="stat"><b>8</b><span>金沢の地区ステージ</span></div>
+   <div class="stat"><b>5</b><span>清掃員キャラ</span></div>
+   <div class="stat"><b>6＋4</b><span>道具と強化アイテム</span></div>
+   <div class="stat"><b>60秒</b><span>基本の制限時間</span></div>
+  </div>
+ </div></div>
+ <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,38 C180,72 360,4 560,30 C760,56 920,74 1120,38 C1260,14 1360,22 1440,38 L1440,70 L0,70 Z" fill="rgba(53,196,220,.14)"/></svg>
+
+ <section id="how"><div class="wrap">
+  <div class="sec-head reveal"><div class="sec-kicker">HOW TO PLAY</div><h2>遊び方</h2><p>制限時間の中でゴミを拾ってスコアを伸ばし、目標スコアを超えると次の地区が解放されます。泥で遅くなり、障害物でライフが減ります。</p></div>
+  <div class="grid flow">
+   <article class="card step reveal"><h3>キャラとステージを選ぶ</h3><p>スタートからキャラを選び、行きたい地区へ。キャラごとに速さ・拾える幅・特技が違います。</p></article>
+   <article class="card step reveal"><h3>左右に動いて拾う</h3><p><kbd>←</kbd> <kbd>→</kbd> または <kbd>A</kbd> <kbd>D</kbd> で移動。ゴミに触れると回収できます。</p></article>
+   <article class="card step reveal"><h3>コンボをつなぐ</h3><p>2.5秒以内に次を拾うとコンボ継続。5コンボで2倍、10で3倍、15で4倍＋フィーバーです。</p></article>
+   <article class="card step reveal"><h3>目標を超えてクリア</h3><p>目標スコア達成で地区クリア。金沢の用水豆知識と次の地区が解放されます。</p></article>
+  </div>
+  <div style="height:18px"></div>
+  <div class="table-wrap reveal"><table>
+   <tr><th>流れてくるもの</th><th>効果</th><th>攻略メモ</th></tr>
+   <tr><td>通常のゴミ</td><td>10点</td><td>コンボ倍率とキャラの点数倍率が乗り、道具の加算点が最後に足されます。</td></tr>
+   <tr><td>段ボール箱</td><td>20点（ステージ2から）</td><td>通常ゴミの2倍。無理のない範囲で優先して拾いましょう。</td></tr>
+   <tr><td>光るレアゴミ</td><td>30点（ステージ7から）</td><td>夜ステージの主役。光る輪を目印に取りに行く価値があります。</td></tr>
+   <tr><td>泥</td><td>コンボ終了、速さ半分</td><td>基本2秒スロー。ボランティアは半分、長ぐつ装備でさらに短くなります。</td></tr>
+   <tr><td>障害物（岩・丸太・古タイヤ）</td><td>ライフ−1、−5点、コンボ終了</td><td>赤い輪が目印。追尾してくるものもあるので、早めに進路を変えましょう。</td></tr>
+   <tr><td>★ ゴールド</td><td>50点×コンボ倍率</td><td>パワーアップの中でも高得点。コンボ中ならさらに大きくなります。</td></tr>
+   <tr><td>磁 じしゃく</td><td>6秒間、近くのゴミを引き寄せる</td><td>強化で+2秒ずつ延長。コンボを切らさない保険になります。</td></tr>
+   <tr><td>盾 シールド</td><td>泥・障害物を1回防ぐ</td><td>持っている間は強気に高得点ゴミを狙えます。</td></tr>
+   <tr><td>+5 時計</td><td>制限時間+5秒</td><td>終盤ほど価値が上がります。目標まであと少しのときの切り札です。</td></tr>
+  </table></div>
+  <div class="tip reveal"><strong>フィーバーの仕組み：</strong>15コンボで7秒間フィーバー。点数倍率がさらに2倍になり、その間は泥も障害物も流れてきません。コンボを切らさないことが最大の得点源です。</div>
+ </div></section>
+
+ <section id="stages"><div class="wrap">
+  <div class="sec-head reveal"><div class="sec-kicker">STAGES</div><h2>金沢8地区ステージ攻略</h2><p>香林坊の昼から、上辰巳の深夜まで。地区ごとに流れ・ギミック・目標スコアが変わります。タブで切り替えて確認できます。</p></div>
+  <div class="tabs" id="stageTabs" role="tablist"></div>
+  <div id="stagePanel"></div>
+ </div></section>
+
+ <section id="chars"><div class="wrap">
+  <div class="sec-head reveal"><div class="sec-kicker">CHARACTERS</div><h2>キャラ図鑑</h2><p>速さは基本値5、拾える幅は基本値0.8にキャラ倍率が掛かります。道具の効果はその上に足し算で上乗せされます。</p></div>
+  <div class="grid grid3" id="charGrid"></div>
+ </div></section>
+
+ <section id="shop"><div class="wrap">
+  <div class="sec-head reveal"><div class="sec-kicker">SHOP</div><h2>ショップ攻略</h2><p>道具はクイズポイント、強化アイテムはゲームポイントで購入します。道具は買うとそのまま装備され、効果はキャラ性能への加算です。</p></div>
+  <div class="toolbar reveal">
+   <label for="itemSort">並べ替え</label>
+   <select id="itemSort"><option value="price">値段が安い順</option><option value="width">拾える幅が高い順</option><option value="speed">速さが高い順</option><option value="score">点数加算が高い順</option></select>
+   <span class="spacer"></span><span class="pill gold">クイズ1問正解 = 100pt</span>
+  </div>
+  <div class="grid grid3" id="itemGrid"></div>
+  <div style="height:22px"></div>
+  <div class="table-wrap reveal"><table id="upgradeTable">
+   <tr><th>強化アイテム</th><th>効果（1レベルごと）</th><th>最大レベル</th><th>価格（ゲームポイント）</th><th>おすすめ度</th></tr>
+  </table></div>
+  <div class="tip reveal"><strong>買う順番のおすすめ：</strong>まずはクイズ2問正解で買える「しっかりトング」か、3問で「竹ぼうき」。幅が広がるとコンボが安定します。泥が多いステージ5・6で詰まったら「長ぐつ」、スコアを伸ばす段階では「金のトング」→「ロボアーム」。強化は「長持ちタイマー」と「予備のライフ」が序盤の安定感に直結します。</div>
+ </div></section>
+
+ <section id="calc"><div class="wrap">
+  <div class="sec-head reveal"><div class="sec-kicker">CALCULATOR</div><h2>キャラ × 道具 性能計算機</h2><p>キャラと道具を選ぶと、実際の速さと拾える幅がその場で分かります。計算式はゲーム内と同じ「キャラ性能＋道具の加算」です。</p></div>
+  <div class="calc">
+   <div class="card reveal">
+    <div class="field"><label for="calcChar">キャラ</label><select id="calcChar"></select></div>
+    <div class="field"><label for="calcItem">装備する道具</label><select id="calcItem"></select></div>
+    <p class="formula">速さ ＝ 5 × キャラの速さ倍率 ＋ 道具ぶん<br>拾える幅 ＝ 0.8 × キャラの幅倍率 ＋ 道具ぶん</p>
+   </div>
+   <div class="calc-result reveal" id="calcResult" aria-live="polite"></div>
+  </div>
+ </div></section>
+
+ <section id="points"><div class="wrap">
+  <div class="sec-head reveal"><div class="sec-kicker">POINTS &amp; RANK</div><h2>ポイントの稼ぎ方とランク</h2><p>ポイントは2種類あります。使い道が違うので、両方ためるのが近道です。</p></div>
+  <div class="grid grid2">
+   <article class="card reveal"><h3>クイズポイント（道具用）</h3><p>クイズはランダムに5問出題され、正解1問で100pt。1回で最大500pt稼げます。しっかりトング（200pt）は2問、竹ぼうき（300pt）は3問正解で買えます。金沢の用水に詳しくなるほど道具がそろいます。</p></article>
+   <article class="card reveal"><h3>ゲームポイント（強化用）</h3><p>プレイ終了時のスコアがそのままゲームポイントとして加算されます。目標スコアの高い後半ステージほど、1回の稼ぎも大きくなります。コンボとフィーバーで倍率を上げるのが一番の稼ぎ方です。</p></article>
+  </div>
+  <div style="height:22px"></div>
+  <div class="rank-grid">
+   <article class="card rank reveal"><b style="color:var(--gold)">S</b><p>目標スコアの150%以上</p></article>
+   <article class="card rank reveal"><b style="color:var(--green)">A</b><p>目標スコア達成（100%以上）</p></article>
+   <article class="card rank reveal"><b style="color:var(--aqua)">B</b><p>目標の70%以上</p></article>
+   <article class="card rank reveal"><b style="color:#c7d7e2">C</b><p>目標の70%未満</p></article>
+  </div>
+  <div class="tip reveal"><strong>水質きれい度</strong>は目標スコアに対する達成率です。100%で地区クリアとなり、次の地区と用水豆知識が解放されます。</div>
+ </div></section>
+
+ <section id="faq"><div class="wrap">
+  <div class="sec-head reveal"><div class="sec-kicker">FAQ</div><h2>上達のコツとよくある質問</h2></div>
+  <details class="reveal"><summary>コンボがすぐ切れてしまいます</summary><p>コンボは2.5秒以内に次のゴミを拾うと続きます。遠くの高得点ゴミより、近くのゴミでつなぐ方が結果的に高得点です。拾える幅の広いキャラ（麦わら農家・ロボ清掃員）や竹ぼうき・大きなあみを使うと安定します。</p></details>
+  <details class="reveal"><summary>泥と障害物、どちらを避けるべきですか</summary><p>障害物はライフが減るので最優先で回避。泥はライフこそ減りませんが、コンボが切れてスローになるため、フィーバー狙いの途中では同じくらい痛いです。シールドを持っているときだけ、無理な回収ができます。</p></details>
+  <details class="reveal"><summary>キャラはどうやって解放されますか</summary><p>ハイスコアで解放されます。ヒーローは300点、ボランティアは600点、ロボ清掃員は1000点。作業員と麦わら農家は最初から使えます。</p></details>
+  <details class="reveal"><summary>急流ラッシュと横うねりへの対処は</summary><p>ステージ5以降は警告のあと急流ラッシュが来ます。画面端に寄りすぎず、中央付近で左右どちらにも動ける位置を保つのが安全です。横うねりのあるステージ3・4・7・8では、ゴミの落下位置が左右に揺れるので、真下ではなく揺れの先を読んで待ちましょう。</p></details>
+  <details class="reveal"><summary>道具の効果はキャラを変えるとどうなりますか</summary><p>道具の加算はキャラ性能の上に足されます。たとえば速さは「5×キャラ倍率＋道具ぶん」。速いヒーローに速さの道具を付けても、幅の広い麦わら農家に幅の道具を付けても、キャラの個性はそのまま残ります。上の性能計算機で組み合わせを試せます。</p></details>
+ </div></section>
+</main>
+<footer><div class="wrap">
+ <strong style="color:#fff">清掃シミュレーター 攻略ガイド</strong>
+ <p>金沢の用水をきれいにする清掃ゲームの解説・攻略サイトです。ステージ、キャラ、道具、強化、スコア計算の数値はゲーム内のデータに基づいています。</p>
+ <p class="note">※ ゲームのアップデートにより、数値や仕様が変わる場合があります。最終的な表示はゲーム内をご確認ください。</p>
+</div></footer>
+<script>
+const STAGES=[
+{n:1,district:"香林坊",name:"香林坊・鞍月用水（昼）",loc:"香林坊・せせらぎ通り周辺",diff:"★☆☆☆☆ かんたん",target:250,time:60,speed:"1.00倍",mud:"22%",obs:"10%",gimmick:"なし（基本ステージ）",sub:"まちなか中心部を流れる代表的な用水。まずは基本の清掃をマスターしよう！",trivia:"鞍月用水は江戸時代から城下の防火・生活用水として使われ、今は香林坊せせらぎ通りの癒やしスポットです。",tip:"ギミックのない練習ステージ。コンボを2.5秒以内につなぐ感覚と、泥・障害物の見分け方をここで覚えましょう。",bg:"linear-gradient(160deg,#0d6e96,#35b6d9 55%,#9fe8f5)"},
+{n:2,district:"長町",name:"長町武家屋敷・大野庄用水",loc:"長町武家屋敷跡・片町西側",diff:"★☆☆☆☆ ややかんたん",target:350,time:60,speed:"1.12倍",mud:"25%",obs:"14%",gimmick:"新ゴミ「段ボール箱（20点）」",sub:"土塀と石畳のそばを流れる金沢最古クラスの用水。高得点の段ボールが流れてくる！",trivia:"大野庄用水は金沢で最も古い用水のひとつ。かつては港から城下へ荷物を運ぶ水運にも使われました。",tip:"段ボールは20点で通常ゴミの2倍。コンボ倍率が乗ると差が開くので、5コンボ以降は段ボールを優先しましょう。",bg:"linear-gradient(160deg,#0b6b66,#2aa198 55%,#a8ecd9)"},
+{n:3,district:"金沢駅・武蔵",name:"金沢駅・鞍月用水下流（夕方）",loc:"金沢駅・武蔵ヶ辻〜駅西エリア",diff:"★★☆☆☆ ふつう",target:450,time:60,speed:"1.22倍",mud:"27%",obs:"17%",gimmick:"横うねり流れ／段ボール（20点）",sub:"夕日に染まる駅周辺の用水。流れが左右にうねり始めるので動きを読もう！",trivia:"まちなかを抜けた鞍月用水は、金沢駅周辺から西側の住宅地・田畑へと今も流れ続けています。",tip:"ゴミが左右にうねって落ちてきます。真下で待たず、揺れる先へ先回りする動きが有効です。",bg:"linear-gradient(160deg,#7a3b4f,#d97b4a 58%,#ffd9a0)"},
+{n:4,district:"ひがし茶屋街",name:"ひがし茶屋街・浅野川沿い",loc:"ひがし茶屋街・橋場町周辺",diff:"★★☆☆☆ ふつう＋",target:550,time:60,speed:"1.32倍",mud:"28%",obs:"20%",gimmick:"強い横うねり流れ／段ボール（20点）",sub:"夕暮れの風情ある茶屋街エリア。うねりが強くなり、追尾障害物も増える！",trivia:"浅野川は穏やかな流れから『女川』と呼ばれ、ひがし茶屋街や主計町の歴史ある景観を支えてきました。",tip:"うねりが強く、追尾障害物も増えます。速いヒーローか、幅の広い麦わら農家＋竹ぼうきが安定します。",bg:"linear-gradient(160deg,#6e2a44,#c65a5e 58%,#ffc4a3)"},
+{n:5,district:"犀川下流",name:"大豆田・犀川下流（雨上がり）",loc:"大豆田・御影大橋周辺（犀川下流）",diff:"★★★☆☆ むずかしい",target:650,time:60,speed:"1.40倍",mud:"30%",obs:"21%",gimmick:"雨波紋＆急流ラッシュ／古タイヤ",sub:"雨上がりで増水した犀川沿い！警告が出たら急流ラッシュ＆古タイヤに注意！",trivia:"犀川は急な流れから『男川』と呼ばれ、鞍月・大野庄・辰巳など金沢の多くの用水の大切な水源です。",tip:"警告が出たら急流ラッシュの合図。中央付近に戻り、大きな古タイヤの進路を早めに空けましょう。長ぐつがあると泥の立て直しが速くなります。",bg:"linear-gradient(160deg,#14524e,#2f8f7a 58%,#b5e8cf)"},
+{n:6,district:"泉野・野田",name:"泉野・野田（長坂用水）",loc:"泉野・野田周辺（犀川の南側）",diff:"★★★☆☆ むずかしい＋",target:750,time:60,speed:"1.48倍",mud:"34%",obs:"23%",gimmick:"雨波紋＆急流ラッシュ／古タイヤ＋泥多め",sub:"犀川の南側を走る長坂用水が増水！泥も障害物も多く、急流が何度も押し寄せる！",trivia:"長坂用水は犀川の南側・寺町台地の暮らしと農業を古くから支えてきた、高低差のある用水です。",tip:"泥の割合が全ステージ最多。泥に強いボランティアや長ぐつ装備が刺さります。無理に端まで追わないことが生存のコツです。",bg:"linear-gradient(160deg,#17452f,#3d8f57 58%,#c2edc9)"},
+{n:7,district:"兼六園・小立野",name:"兼六園・小立野（辰巳用水・夜）",loc:"兼六園・小立野台地エリア",diff:"★★★★☆ げきむず",target:900,time:65,speed:"1.56倍",mud:"28%",obs:"25%",gimmick:"夜の視界＆横うねり／光るレアゴミ（30点）",sub:"兼六園へ水を引く歴史ある辰巳用水の夜。ホタル舞う暗闇で光るレアゴミを狙え！",trivia:"辰巳用水は1632年建造。江戸時代の『逆サイフォン』技術で兼六園から金沢城へ水を上げた歴史的遺産です。",tip:"暗い画面では光るレアゴミ（30点）と障害物の赤い輪が目印。制限時間は65秒と少し長めなので、焦らずコンボを育てましょう。",bg:"linear-gradient(160deg,#0a1e4a,#274b9f 58%,#8fb7ff)"},
+{n:8,district:"上辰巳",name:"上辰巳・辰巳用水上流（深夜）",loc:"上辰巳・東岩取水口方面（山側）",diff:"★★★★★ さいきょう",target:1100,time:65,speed:"1.66倍",mud:"30%",obs:"28%",gimmick:"夜＋横うねり＋急流ラッシュ／光るレアゴミ（30点）",sub:"辰巳用水の源流・山側の最終ステージ！暗闇・横うねり・急流がすべて襲いかかる！",trivia:"山あいの東岩取水口から約11kmもの距離を、手掘りのトンネルも使って金沢城まで水を引いています。",tip:"全ギミック集結の最終ステージ。ロボ清掃員（ライフ+1・点数1.2倍）やロボアーム、強化アイテムをそろえて挑むのがおすすめです。",bg:"linear-gradient(160deg,#160f3d,#4b2a8f 58%,#b79cff)"}
+];
+const CHARS=[
+{name:"作業員",item:"あみ",speed:1.0,width:1.0,unlock:0,color:"#2a7fd4",desc:"速さも幅もふつうのバランス型。はじめて向き。",trait:"特技なし（標準）"},
+{name:"麦わら農家",item:"ほうき",speed:0.85,width:1.3,unlock:0,color:"#d9b84a",desc:"やや遅いが拾える幅が広い。ほうきで広範囲回収。",trait:"拾える幅 ×1.3"},
+{name:"ヒーロー",item:"トング",speed:1.3,width:0.8,unlock:300,color:"#d42a2a",desc:"速いが幅はせまい。すばやく動いて回避する上級者向け。",trait:"速さ ×1.3"},
+{name:"ボランティア",item:"あみ",speed:1.0,width:1.0,unlock:600,color:"#f28c2a",desc:"速さ・幅はふつう。泥のスロー時間が半分になる。",trait:"泥に強い（スロー半分）"},
+{name:"ロボ清掃員",item:"トング",speed:0.9,width:1.2,unlock:1000,color:"#9fb4c4",desc:"幅が広く、初期ライフ+1、ゴミ点数1.2倍の万能型。",trait:"ライフ+1／点数×1.2"}
+];
+const ITEMS=[
+{name:"しっかりトング",price:200,width:0.10,speed:0.5,score:0,mud:0,color:"#59a6f2",desc:"すばやく拾える入門道具",icon:"tongs"},
+{name:"竹ぼうき",price:300,width:0.45,speed:0,score:0,mud:0,color:"#e6b84d",desc:"広く掃ける定番の道具",icon:"broom"},
+{name:"長ぐつ",price:400,width:0,speed:0.3,score:0,mud:0.8,color:"#f2cc26",desc:"泥でも遅くなりにくい",icon:"boots"},
+{name:"大きなあみ",price:600,width:0.65,speed:0.2,score:0,mud:0,color:"#4dd9b3",desc:"大きくすくえる特大あみ",icon:"net"},
+{name:"金のトング",price:800,width:0.20,speed:0.5,score:5,mud:0,color:"#ffd133",desc:"拾うほど点数が増える",icon:"gold"},
+{name:"ロボアーム",price:1200,width:0.85,speed:0.8,score:3,mud:0,color:"#bf8cf2",desc:"幅・速さ・点数ぜんぶ入り",icon:"robot"}
+];
+const UPGRADES=[
+{name:"予備のライフ",effect:"ライフ +1",max:2,base:200,rec:"★★★ 序盤の安定に"},
+{name:"長持ちタイマー",effect:"制限時間 +10秒",max:3,base:150,rec:"★★★ スコア直結"},
+{name:"強力じしゃく",effect:"じしゃくの時間 +2秒",max:3,base:120,rec:"★★ コンボ維持に"},
+{name:"ラッキーお守り",effect:"パワーアップが出やすい",max:3,base:180,rec:"★★ 後半に効く"}
+];
+function icon(kind,color){
+ const s='stroke="'+color+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+ const paths={
+  tongs:'<path d="M28 8 L44 44 M52 8 L36 44" '+s+'/><circle cx="28" cy="8" r="5" fill="'+color+'"/><circle cx="52" cy="8" r="5" fill="'+color+'"/><path d="M30 52 h20" '+s+'/>',
+  gold:'<path d="M28 8 L44 44 M52 8 L36 44" '+s+'/><circle cx="28" cy="8" r="5" fill="#fff3b0"/><circle cx="52" cy="8" r="5" fill="#fff3b0"/><path d="M40 48 l3 7 7 1 -5 5 1 7 -6-3 -6 3 1-7 -5-5 7-1z" fill="'+color+'"/>',
+  broom:'<path d="M52 6 L34 38" '+s+'/><path d="M34 38 L18 62 M34 38 L30 64 M34 38 L42 62 M34 38 L54 54" '+s+'/><path d="M24 44 q12 8 24 2" '+s+'/>',
+  boots:'<path d="M26 8 h16 v30 l16 8 v10 H26z" fill="'+color+'" opacity=".9"/><path d="M20 62 h44" '+s+'/>',
+  net:'<circle cx="34" cy="30" r="22" '+s+'/><path d="M20 18 q14 10 28 0 M18 32 q16 10 32 0 M34 8 v44 M18 20 q8 12 0 24 M50 20 q-8 12 0 24" stroke="'+color+'" stroke-width="2.4" fill="none" opacity=".75"/><path d="M48 46 L66 66" '+s+'/>',
+  robot:'<path d="M14 62 L34 34 L54 44" '+s+'/><circle cx="14" cy="62" r="7" fill="'+color+'"/><circle cx="34" cy="34" r="7" fill="#eafcff"/><path d="M54 44 l12-10 M54 44 l14 2" '+s+'/><circle cx="68" cy="32" r="4" fill="'+color+'"/>'
+ };
+ return '<svg viewBox="0 0 80 72" aria-hidden="true">'+(paths[kind]||paths.tongs)+'</svg>';
+}
+function avatar(c){
+ return '<svg class="avatar" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="42" r="34" fill="rgba(255,255,255,.08)"/><path d="M18 72 q4-24 22-24 t22 24z" fill="'+c.color+'"/><circle cx="40" cy="34" r="15" fill="#ffd9b3"/><path d="M23 32 a17 13 0 0 1 34 0z" fill="'+c.color+'"/><rect x="20" y="30" width="40" height="6" rx="3" fill="'+c.color+'"/><circle cx="34" cy="36" r="2.4" fill="#17303c"/><circle cx="46" cy="36" r="2.4" fill="#17303c"/><path d="M35 44 q5 4 10 0" stroke="#17303c" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+}
+// ステージタブ
+const tabs=document.getElementById('stageTabs'),panel=document.getElementById('stagePanel');
+function showStage(i){
+ document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('active',i===j));
+ const s=STAGES[i];
+ panel.innerHTML='<article class="card stage-hero reveal in"><div class="stage-visual" style="--stage-bg:'+s.bg+'"><div class="district">STAGE '+s.n+'｜'+s.district+'</div><h3>'+s.name+'</h3><div><span class="pill gold">'+s.diff+'</span> <span class="pill">目標 '+s.target+'点</span></div></div>'+
+ '<div class="stage-body"><p>'+s.sub+'</p><dl class="kv"><dt>場所</dt><dd>'+s.loc+'</dd><dt>制限時間</dt><dd>'+s.time+'秒</dd><dt>落下速度</dt><dd>'+s.speed+'</dd><dt>泥の割合</dt><dd>'+s.mud+'</dd><dt>障害物の割合</dt><dd>'+s.obs+'</dd><dt>ギミック</dt><dd>'+s.gimmick+'</dd></dl>'+
+ '<div class="tip"><strong>攻略：</strong>'+s.tip+'</div><p style="margin-top:16px"><strong style="color:#fff">用水豆知識</strong><br>'+s.trivia+'</p></div></article>';
+}
+STAGES.forEach((s,i)=>{const b=document.createElement('button');b.className='tab';b.textContent=s.n+'. '+s.district;b.onclick=()=>showStage(i);tabs.appendChild(b);});
+showStage(0);
+// キャラ
+document.getElementById('charGrid').innerHTML=CHARS.map(c=>{
+ const sp=(5*c.speed).toFixed(1),wd=(0.8*c.width).toFixed(2);
+ return '<article class="card char-card reveal" style="--char:'+c.color+'"><div class="char-top">'+avatar(c)+'<div><h3>'+c.name+'</h3><span class="pill">'+(c.unlock===0?'最初から使える':'ハイスコア '+c.unlock+'点で解放')+'</span></div></div><p>'+c.desc+'</p>'+
+ '<div class="bar-row"><span>速さ</span><div class="bar"><i style="width:'+Math.min(100,c.speed/1.3*100)+'%"></i></div><b>'+sp+'</b></div>'+
+ '<div class="bar-row"><span>拾える幅</span><div class="bar"><i style="width:'+Math.min(100,c.width/1.3*100)+'%"></i></div><b>'+wd+'</b></div>'+
+ '<p style="margin-top:14px"><span class="pill green">'+c.trait+'</span> <span class="pill">初期アイテム：'+c.item+'</span></p></article>';
+}).join('');
+// 道具
+function effectLines(it){const l=[];if(it.width)l.push('拾える幅 +'+it.width.toFixed(2));if(it.speed)l.push('速さ +'+it.speed.toFixed(1));if(it.score)l.push('ゴミ1こ +'+it.score+'点');if(it.mud)l.push('泥スロー −'+it.mud.toFixed(1)+'秒');return l;}
+function renderItems(key){
+ const arr=[...ITEMS].sort((a,b)=>key==='price'?a.price-b.price:b[key]-a[key]);
+ document.getElementById('itemGrid').innerHTML=arr.map(it=>
+  '<article class="card item-card reveal in" style="--item:'+it.color+'"><div class="item-top"><div class="item-icon">'+icon(it.icon,it.color)+'</div><div><h3>'+it.name+'</h3><div class="price">'+it.price+' pt</div><span class="pill">'+(it.price>=800?'★★ スーパーレア':it.price>=400?'★ レア':'ノーマル')+'</span></div></div>'+
+  '<p style="margin-top:14px">'+it.desc+'。クイズ正解'+Math.ceil(it.price/100)+'問分で買えます。</p><ul class="effect-list">'+effectLines(it).map(e=>'<li>'+e+'</li>').join('')+'</ul></article>').join('');
+}
+renderItems('price');
+document.getElementById('itemSort').addEventListener('change',e=>renderItems(e.target.value));
+// 強化
+document.getElementById('upgradeTable').innerHTML+='<tbody>'+UPGRADES.map(u=>{
+ const prices=Array.from({length:u.max},(_,l)=>u.base*(l+1)).join(' → ')+' pt';
+ return '<tr><td>'+u.name+'</td><td>'+u.effect+'</td><td>Lv'+u.max+'まで</td><td>'+prices+'</td><td>'+u.rec+'</td></tr>';
+}).join('')+'</tbody>';
+// 計算機
+const cc=document.getElementById('calcChar'),ci=document.getElementById('calcItem');
+cc.innerHTML=CHARS.map((c,i)=>'<option value="'+i+'">'+c.name+'</option>').join('');
+ci.innerHTML='<option value="-1">初期アイテム（加算なし）</option>'+ITEMS.map((it,i)=>'<option value="'+i+'">'+it.name+'（'+it.price+'pt）</option>').join('');
+function calc(){
+ const c=CHARS[+cc.value],it=+ci.value>=0?ITEMS[+ci.value]:null;
+ const baseSp=5*c.speed,baseWd=0.8*c.width,addSp=it?it.speed:0,addWd=it?it.width:0;
+ document.getElementById('calcResult').innerHTML=
+  '<div class="formula">'+c.name+' ＋ '+(it?it.name:'初期アイテム')+'</div>'+
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px">'+
+  '<div><div class="formula">速さ</div><div class="big-num">'+(baseSp+addSp).toFixed(1)+'</div><div class="formula"><b>'+baseSp.toFixed(1)+'</b>（キャラ）＋ <b>'+addSp.toFixed(1)+'</b>（道具）</div></div>'+
+  '<div><div class="formula">拾える幅</div><div class="big-num">'+(baseWd+addWd).toFixed(2)+'</div><div class="formula"><b>'+baseWd.toFixed(2)+'</b>（キャラ）＋ <b>'+addWd.toFixed(2)+'</b>（道具）</div></div></div>'+
+  (it&&it.score?'<p class="formula" style="margin-top:14px">さらにゴミ1こにつき <b>+'+it.score+'点</b>（倍率計算のあとに加算）</p>':'')+
+  (it&&it.mud?'<p class="formula" style="margin-top:14px">さらに泥スローが <b>−'+it.mud.toFixed(1)+'秒</b>（最低0.3秒は残ります）</p>':'');
+}
+cc.addEventListener('change',calc);ci.addEventListener('change',calc);calc();
+// 登場アニメーション
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// 泡アニメーション
+const cv=document.getElementById('bubbles'),ctx=cv.getContext('2d');let W,H,bubbles=[];
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+resize();addEventListener('resize',resize);
+for(let i=0;i<46;i++)bubbles.push({x:Math.random(),y:Math.random(),r:1.5+Math.random()*5,s:.12+Math.random()*.4,ph:Math.random()*6.28});
+(function draw(t){
+ ctx.clearRect(0,0,W,H);
+ bubbles.forEach(b=>{b.y-=b.s/H*2.2;if(b.y<-.02){b.y=1.02;b.x=Math.random();}
+  const x=b.x*W+Math.sin(t/1400+b.ph)*14,y=b.y*H;
+  ctx.beginPath();ctx.arc(x,y,b.r,0,6.29);ctx.strokeStyle='rgba(174,239,255,.5)';ctx.lineWidth=1.2;ctx.stroke();
+  ctx.beginPath();ctx.arc(x-b.r*.35,y-b.r*.35,b.r*.28,0,6.29);ctx.fillStyle='rgba(255,255,255,.65)';ctx.fill();});
+ requestAnimationFrame(draw);
+})(0);
+</script>
+</body>
+</html>
