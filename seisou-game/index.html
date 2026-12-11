@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#06314a">
+<title>清掃シミュレーター | 金沢の用水をきれいにしよう</title>
+<meta name="description" content="金沢の用水を舞台にした2D清掃ゲーム。ゴミを拾って水質きれい度を上げよう。携帯ブラウザでそのまま遊べます。">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#04263c;font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:#eaf7ff;touch-action:none;overscroll-behavior:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:5}
+.screen.on{display:flex;animation:fadeIn .45s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes shine{from{background-position:-200% 0}to{background-position:200% 0}}
+.spacer{flex:1}
+.title{font-size:clamp(38px,10vw,76px);font-weight:900;letter-spacing:.04em;text-align:center;line-height:1.15;margin:4vh 0 6px;background:linear-gradient(180deg,#fff 20%,#bdefff 55%,#5fd2f2);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(2,40,64,.55)) drop-shadow(0 10px 24px rgba(0,180,255,.35));animation:rise .7s ease both,bob 3.6s ease-in-out .7s infinite}
+.subtitle{text-align:center;font-size:clamp(14px,3.8vw,20px);color:#cdeffb;text-shadow:0 2px 8px rgba(0,30,50,.7);margin:0 0 18px;animation:rise .7s .1s ease both}
+.goldline{width:min(420px,80vw);height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,#ffd94d,#fff3b0,#ffd94d,transparent);background-size:200% 100%;animation:shine 2.6s linear infinite;margin:6px auto 20px}
+.btn{appearance:none;border:0;cursor:pointer;font-family:inherit;font-weight:800;color:#fff;border-radius:999px;padding:16px 34px;font-size:clamp(18px,5vw,24px);letter-spacing:.06em;box-shadow:0 6px 0 rgba(2,35,55,.45),0 14px 28px rgba(0,20,40,.35),inset 0 2px 0 rgba(255,255,255,.45);transition:transform .12s,filter .12s;min-width:min(320px,82vw);text-align:center}
+.btn:active{transform:translateY(4px) scale(.98);box-shadow:0 2px 0 rgba(2,35,55,.45),0 6px 14px rgba(0,20,40,.3)}
+.btn.green{background:linear-gradient(180deg,#4fe08a,#17a85c)}
+.btn.blue{background:linear-gradient(180deg,#4db8ff,#1473d6)}
+.btn.orange{background:linear-gradient(180deg,#ffb84d,#f07d12)}
+.btn.purple{background:linear-gradient(180deg,#c39bff,#7d3fe0)}
+.btn.gray{background:linear-gradient(180deg,#7d93a5,#4c6478)}
+.btn.small{min-width:0;padding:10px 20px;font-size:16px}
+.btn:disabled{filter:grayscale(.7) brightness(.75);cursor:default}
+.menuBtns{display:flex;flex-direction:column;gap:16px;align-items:center;animation:rise .7s .2s ease both}
+.pointsBar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.pill{background:rgba(3,38,60,.72);border:1.5px solid rgba(140,220,255,.45);border-radius:999px;padding:7px 16px;font-weight:800;font-size:15px;backdrop-filter:blur(4px)}
+.pill b{color:#ffd94d}
+.h2{font-size:clamp(28px,8vw,44px);font-weight:900;margin:6px 0 2px;text-shadow:0 3px 0 rgba(2,40,64,.5),0 8px 22px rgba(0,160,255,.35);text-align:center}
+.h2sub{color:#bde7fa;margin:0 0 14px;text-align:center;font-size:15px}
+.topRow{width:min(980px,100%);display:flex;align-items:center;gap:10px}
+.topRow .h2{flex:1}
+.backBtn{appearance:none;border:1.5px solid rgba(160,225,255,.6);background:rgba(4,48,74,.8);color:#dff4ff;font-family:inherit;font-weight:800;font-size:16px;border-radius:999px;padding:10px 18px;cursor:pointer;flex:none}
+.backBtn:active{transform:scale(.96)}
+.grid{width:min(980px,100%);display:grid;gap:12px}
+.grid.stages{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.grid.chars{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.grid.shop{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{background:linear-gradient(180deg,rgba(10,70,105,.88),rgba(4,42,68,.92));border:2px solid rgba(130,215,255,.4);border-radius:20px;padding:14px;box-shadow:0 12px 26px rgba(0,15,30,.4),inset 0 1px 0 rgba(255,255,255,.25);animation:rise .55s ease both;position:relative;overflow:hidden}
+.card.sel{border-color:#ffd94d;box-shadow:0 0 0 3px rgba(255,217,77,.35),0 14px 30px rgba(0,15,30,.45)}
+.card.locked{filter:grayscale(.75) brightness(.72)}
+.card h3{margin:2px 0 4px;font-size:19px}
+.card p{margin:3px 0;font-size:13.5px;line-height:1.55;color:#c9ecfb}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;color:#06314a;background:#8fe3ff}
+.badge.gold{background:linear-gradient(180deg,#ffe97a,#ffc21f)}
+.badge.pink{background:#ffb3d9}
+.card canvas{display:block;margin:0 auto}
+.statLine{font-size:13px;color:#aee6ff;font-weight:700}
+.price{font-size:20px;font-weight:900;color:#ffd94d}
+.price.lack{color:#ff8f8f}
+.buyBtn{width:100%;margin-top:8px}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:6;display:none;font-weight:800}
+#hud.on{display:block}
+.hudCard{position:absolute;background:rgba(3,38,60,.68);border:1.5px solid rgba(140,220,255,.45);border-radius:16px;padding:7px 14px;backdrop-filter:blur(4px);text-shadow:0 2px 6px rgba(0,20,40,.6)}
+#hudScore{top:max(10px,env(safe-area-inset-top));left:10px;font-size:15px}
+#hudScore b{font-size:26px;color:#fff}
+#hudTime{top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);text-align:center;font-size:15px;min-width:128px}
+#hudTime b{font-size:28px}
+#timeBarWrap{height:8px;background:rgba(255,255,255,.22);border-radius:4px;overflow:hidden;margin-top:3px}
+#timeBar{height:100%;background:linear-gradient(90deg,#37e08b,#b6ff5e);border-radius:4px;transition:width .2s linear}
+#hudLife{top:max(10px,env(safe-area-inset-top));right:10px;font-size:20px;color:#ff8fa3;letter-spacing:2px}
+#hudGoal{top:calc(max(10px,env(safe-area-inset-top)) + 74px);left:10px;font-size:13px;max-width:46vw}
+#hudCombo{right:10px;top:34%;text-align:center;color:#ffd94d;display:none}
+#hudCombo b{font-size:34px;display:block;line-height:1}
+#hudStatus{left:50%;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 6px);font-size:15px;display:none}
+#centerMsg{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:7;pointer-events:none;font-size:clamp(54px,16vw,120px);font-weight:900;color:#fff;text-shadow:0 4px 0 rgba(2,40,64,.55),0 14px 40px rgba(0,180,255,.6);letter-spacing:.05em;text-align:center;padding:0 16px}
+#pauseBtn{position:fixed;right:10px;bottom:max(12px,env(safe-area-inset-bottom));z-index:8;display:none}
+#soundBtn{position:fixed;left:10px;bottom:max(12px,env(safe-area-inset-bottom));z-index:8}
+.iconBtn{appearance:none;border:1.5px solid rgba(160,225,255,.6);background:rgba(4,48,74,.82);color:#dff4ff;font-family:inherit;font-weight:800;font-size:15px;border-radius:999px;padding:10px 16px;cursor:pointer}
+.quizQ{width:min(760px,100%);background:linear-gradient(180deg,rgba(10,70,105,.92),rgba(4,42,68,.95));border:2px solid rgba(130,215,255,.45);border-radius:22px;padding:22px;font-size:clamp(17px,4.6vw,22px);line-height:1.7;font-weight:700;box-shadow:0 14px 30px rgba(0,15,30,.4)}
+.quizChoices{width:min(760px,100%);display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.choice{appearance:none;text-align:left;font-family:inherit;font-size:clamp(15px,4.2vw,19px);font-weight:700;color:#eaf7ff;background:linear-gradient(180deg,rgba(16,92,134,.92),rgba(7,56,90,.95));border:2px solid rgba(130,215,255,.45);border-radius:16px;padding:15px 18px;cursor:pointer;line-height:1.5}
+.choice:active{transform:scale(.985)}
+.choice.good{background:linear-gradient(180deg,#2fbf71,#128a4c);border-color:#a7ffc9}
+.choice.bad{background:linear-gradient(180deg,#e05555,#a51f1f);border-color:#ffc4c4}
+#quizFeedback{font-size:26px;font-weight:900;min-height:38px;margin-top:14px;text-shadow:0 3px 10px rgba(0,20,40,.6)}
+.resultPanel{width:min(640px,100%);text-align:center}
+.rankBig{font-size:clamp(90px,26vw,150px);font-weight:900;line-height:1;color:#ffd94d;text-shadow:0 5px 0 rgba(120,70,0,.45),0 18px 44px rgba(255,190,0,.45);animation:bob 2.2s ease-in-out infinite}
+.scoreBig{font-size:clamp(44px,13vw,72px);font-weight:900;line-height:1.1}
+.resultStats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.resultStats .card{padding:12px}
+.resultStats b{font-size:24px;display:block}
+.trivia{width:min(640px,100%);margin-top:4px}
+.note{font-size:13px;color:#a9d9ef;text-align:center;line-height:1.6}
+@media (max-height:560px){.title{font-size:40px;margin-top:0}.btn{padding:12px 28px}.menuBtns{gap:10px}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div class="screen on" id="scrMenu">
+  <div class="spacer"></div>
+  <h1 class="title">清掃シミュレーター</h1>
+  <p class="subtitle">川をきれいにして、金沢の水辺を取り戻そう</p>
+  <div class="goldline"></div>
+  <div class="menuBtns">
+    <button class="btn green" id="btnStart">スタート</button>
+    <button class="btn blue" id="btnQuiz">クイズ</button>
+    <button class="btn orange" id="btnShop">ショップ</button>
+    <button class="btn purple" id="btnHow">遊び方</button>
+  </div>
+  <div class="pointsBar" id="menuPoints"></div>
+  <p class="note">指でなぞってキャラを動かそう。ゴミを拾って、水質きれい度を上げよう！</p>
+  <div class="spacer"></div>
+</div>
+
+<div class="screen" id="scrHow">
+  <div class="topRow"><button class="backBtn" data-back>← もどる</button><div class="h2">遊び方</div><div style="width:92px"></div></div>
+  <div class="grid" style="grid-template-columns:1fr;max-width:720px">
+    <div class="card"><h3>そうさ</h3><p>携帯は<b>指でなぞる（ドラッグ）</b>、パソコンはマウスか ←→ / A・D キーでキャラを左右に動かします。</p></div>
+    <div class="card"><h3>ゴミを拾おう</h3><p>流れてくるゴミ（10点）、段ボール箱（20点）、光るレアゴミ（30点）を拾うとスコアが増えます。続けて拾うとコンボで点数が最大4倍、15コンボでフィーバー（さらに2倍）！</p></div>
+    <div class="card"><h3>気をつけて</h3><p>泥に当たるとしばらく遅くなります。岩・丸太・古タイヤに当たるとライフが1つ減って5点マイナス。ライフがなくなるとゲームオーバーです。</p></div>
+    <div class="card"><h3>パワーアップ</h3><p>じしゃく（ゴミを引き寄せる）、シールド（1回ガード）、時計（+5秒）、星（高得点）が流れてきます。</p></div>
+    <div class="card"><h3>クリアと解放</h3><p>制限時間内に目標スコアへ届くとステージクリア。金沢の用水豆知識が解放され、次の地区が開きます。ランクは目標の1.5倍でS、達成でA、7割でBです。</p></div>
+    <div class="card"><h3>ポイントとショップ</h3><p>クイズ正解でクイズポイント（道具の購入）、ゲームのスコアはゲームポイント（強化アイテム）になります。道具の効果はキャラの性能に足し算で上乗せされます。</p></div>
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<div class="screen" id="scrChar">
+  <div class="topRow"><button class="backBtn" data-back>← もどる</button><div class="h2">キャラ選択</div><div style="width:92px"></div></div>
+  <p class="h2sub">キャラごとに速さと拾える幅がちがいます</p>
+  <div class="grid chars" id="charGrid"></div>
+  <div style="height:18px"></div>
+  <button class="btn green" id="btnCharNext">ステージ選択へ</button>
+  <div class="spacer"></div>
+</div>
+
+<div class="screen" id="scrStage">
+  <div class="topRow"><button class="backBtn" id="btnStageBack">← もどる</button><div class="h2">ステージ選択</div><div style="width:92px"></div></div>
+  <p class="h2sub">金沢の用水8地区。前の地区をクリアすると次が開きます</p>
+  <div class="grid stages" id="stageGrid"></div>
+  <div class="spacer"></div>
+</div>
+
+<div class="screen" id="scrShop">
+  <div class="topRow"><button class="backBtn" data-back>← もどる</button><div class="h2">ショップ</div><div style="width:92px"></div></div>
+  <p class="h2sub">道具をそろえて川をきれいに。効果はキャラの性能に足し算されます</p>
+  <div class="pointsBar" id="shopPoints"></div>
+  <div class="card" id="shopHero" style="width:min(980px,100%);margin-bottom:12px"></div>
+  <h3 style="margin:8px 0">道具（クイズポイントで購入・装備）</h3>
+  <div class="grid shop" id="itemGrid"></div>
+  <h3 style="margin:18px 0 8px">強化アイテム（ゲームポイント）</h3>
+  <div class="grid shop" id="upgradeGrid"></div>
+  <p class="note" style="margin:14px 0">クイズ1問正解で100pt。道具は買うとそのまま装備されます。</p>
+</div>
+
+<div class="screen" id="scrQuiz">
+  <div class="topRow"><button class="backBtn" data-back>← もどる</button><div class="h2">用水クイズ</div><div style="width:92px"></div></div>
+  <p class="h2sub" id="quizInfo"></p>
+  <div class="quizQ" id="quizQ"></div>
+  <div class="quizChoices" id="quizChoices"></div>
+  <div id="quizFeedback"></div>
+  <div class="spacer"></div>
+</div>
+
+<div class="screen" id="scrResult">
+  <div class="spacer"></div>
+  <div class="resultPanel">
+    <div class="h2" id="resultTitle">結果</div>
+    <div class="rankBig" id="resultRank">S</div>
+    <div class="scoreBig" id="resultScore">0</div>
+    <p class="h2sub" id="resultGoal"></p>
+    <div class="resultStats" id="resultStats"></div>
+    <div class="card trivia" id="resultTrivia" style="display:none;text-align:left"></div>
+    <div style="height:16px"></div>
+    <div class="menuBtns">
+      <button class="btn green" id="btnRetry">もう一度</button>
+      <button class="btn blue" id="btnResultStage">ステージ選択</button>
+      <button class="btn orange" id="btnResultShop">ショップ</button>
+      <button class="btn gray" id="btnResultMenu">メニュー</button>
+    </div>
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<div id="hud">
+  <div class="hudCard" id="hudScore">SCORE<br><b id="hudScoreVal">0</b></div>
+  <div class="hudCard" id="hudTime"><b id="hudTimeVal">60</b> 秒<div id="timeBarWrap"><div id="timeBar"></div></div></div>
+  <div class="hudCard" id="hudLife"></div>
+  <div class="hudCard" id="hudGoal"></div>
+  <div class="hudCard" id="hudCombo"><b id="hudComboVal">2</b>COMBO <span id="hudMult">×1</span></div>
+  <div class="hudCard" id="hudStatus"></div>
+</div>
+<div id="centerMsg"></div>
+<button class="iconBtn" id="pauseBtn">一時停止</button>
+<button class="iconBtn" id="soundBtn">音：ON</button>
+
+<script>
+"use strict";
+/* ===== 元ゲームの実データ（StageLibrary.cs / SkinLibrary.cs / ShopCatalog.cs / Progress.cs より） ===== */
+const STAGES=[
+{id:"stage1_korinbo",district:"香林坊",name:"ステージ1：香林坊・鞍月用水（昼）",location:"香林坊・せせらぎ通り周辺",subtitle:"まちなか中心部を流れる代表的な用水。まずは基本の清掃をマスターしよう！",trivia:"江戸時代から城下の防火・生活用水として使われ、今は香林坊せせらぎ通りの癒やしスポットです。",diff:"★☆☆☆☆ かんたん",gimmick:"ギミック：なし（基本ステージ）",target:250,time:60,speed:1.0,interval:1.0,mud:.22,obs:.10,chase:.15,chaseSpeed:1.25,card:0,glow:0,tire:0,wave:0,rain:false,surge:false,night:false,deep:"#052a4d",shallow:"#147394",badge:"#2eadeb"},
+{id:"stage2_nagamachi",district:"長町",name:"ステージ2：長町武家屋敷・大野庄用水",location:"長町武家屋敷跡・片町西側",subtitle:"土塀と石畳のそばを流れる金沢最古クラスの用水。高得点の段ボールが流れてくる！",trivia:"金沢で最も古い用水のひとつ。かつては港から城下へ荷物を運ぶ水運にも使われました。",diff:"★☆☆☆☆ ややかんたん",gimmick:"新ゴミ：「段ボール箱(20点)」登場",target:350,time:60,speed:1.12,interval:.92,mud:.25,obs:.14,chase:.24,chaseSpeed:1.4,card:.25,glow:0,tire:0,wave:0,rain:false,surge:false,night:false,deep:"#083347",shallow:"#1a7a75",badge:"#29b8b3"},
+{id:"stage3_station",district:"金沢駅・武蔵",name:"ステージ3：金沢駅・鞍月用水下流（夕方）",location:"金沢駅・武蔵ヶ辻〜駅西エリア",subtitle:"夕日に染まる駅周辺の用水。流れが左右にうねり始めるので動きを読もう！",trivia:"まちなかを抜けた鞍月用水は、金沢駅周辺から西側の住宅地・田畑へと今も流れ続けています。",diff:"★★☆☆☆ ふつう",gimmick:"ギミック：横うねり流れ / 新ゴミ「段ボール(20点)」",target:450,time:60,speed:1.22,interval:.86,mud:.27,obs:.17,chase:.32,chaseSpeed:1.55,card:.25,glow:0,tire:0,wave:.85,rain:false,surge:false,night:false,deep:"#3d1f2e",shallow:"#9e522e",badge:"#eb8538"},
+{id:"stage4_higashi",district:"ひがし茶屋街",name:"ステージ4：ひがし茶屋街・浅野川沿い",location:"ひがし茶屋街・橋場町周辺",subtitle:"夕暮れの風情ある茶屋街エリア。うねりが強くなり、追尾障害物も増える！",trivia:"穏やかな流れから『女川』と呼ばれ、ひがし茶屋街や主計町の歴史ある景観を支えてきました。",diff:"★★☆☆☆ ふつう＋",gimmick:"ギミック：強い横うねり流れ / 段ボール(20点)",target:550,time:60,speed:1.32,interval:.80,mud:.28,obs:.20,chase:.40,chaseSpeed:1.7,card:.28,glow:0,tire:0,wave:1.15,rain:false,surge:false,night:false,deep:"#47172f",shallow:"#94383d",badge:"#db526b"},
+{id:"stage5_saigawa",district:"犀川下流",name:"ステージ5：大豆田・犀川下流（雨上がり）",location:"大豆田・御影大橋周辺（犀川下流）",subtitle:"雨上がりで増水した犀川沿い！警告が出たら急流ラッシュ＆古タイヤに注意！",trivia:"急な流れから『男川』と呼ばれ、鞍月・大野庄・辰巳など金沢の多くの用水の大切な水源です。",diff:"★★★☆☆ むずかしい",gimmick:"ギミック：雨波紋＆急流ラッシュ / 新障害物「古タイヤ」",target:650,time:60,speed:1.40,interval:.76,mud:.30,obs:.21,chase:.45,chaseSpeed:1.85,card:.28,glow:0,tire:.30,wave:0,rain:true,surge:true,night:false,deep:"#0d2e2e",shallow:"#246157",badge:"#33b38f"},
+{id:"stage6_izumino",district:"泉野・野田",name:"ステージ6：泉野・野田（長坂用水）",location:"泉野・野田周辺（犀川の南側）",subtitle:"犀川の南側を走る長坂用水が増水！泥も障害物も多く、急流が何度も押し寄せる！",trivia:"犀川の南側・寺町台地の暮らしと農業を古くから支えてきた、高低差のある用水です。",diff:"★★★☆☆ むずかしい＋",gimmick:"ギミック：雨波紋＆急流ラッシュ / 古タイヤ＋泥多め",target:750,time:60,speed:1.48,interval:.72,mud:.34,obs:.23,chase:.52,chaseSpeed:1.95,card:.30,glow:0,tire:.38,wave:0,rain:true,surge:true,night:false,deep:"#0a261f",shallow:"#1f573d",badge:"#3da85c"},
+{id:"stage7_kenrokuen",district:"兼六園・小立野",name:"ステージ7：兼六園・小立野（辰巳用水・夜）",location:"兼六園・小立野台地エリア",subtitle:"兼六園へ水を引く歴史ある辰巳用水の夜。ホタル舞う暗闇で光るレアゴミを狙え！",trivia:"1632年建造。江戸時代の『逆サイフォン』技術で兼六園から金沢城へ水を上げた歴史的遺産です。",diff:"★★★★☆ げきむず",gimmick:"ギミック：夜の視界＆横うねり / 新ゴミ「光るレアゴミ(30点)」",target:900,time:65,speed:1.56,interval:.68,mud:.28,obs:.25,chase:.58,chaseSpeed:2.1,card:.22,glow:.22,tire:.35,wave:1.05,rain:false,surge:false,night:true,deep:"#030a1f",shallow:"#0f244d",badge:"#6170eb"},
+{id:"stage8_kamitatsumi",district:"上辰巳",name:"ステージ8：上辰巳・辰巳用水上流（深夜）",location:"上辰巳・東岩取水口方面（山側）",subtitle:"辰巳用水の源流・山側の最終ステージ！暗闇・横うねり・急流がすべて襲いかかる！",trivia:"山あいの東岩取水口から約11kmもの距離を、手掘りのトンネルも使って金沢城まで水を引いています。",diff:"★★★★★ さいきょう",gimmick:"全ギミック集結：夜の視界＋横うねり＋急流ラッシュ / 光るレアゴミ(30点)",target:1100,time:65,speed:1.66,interval:.62,mud:.30,obs:.28,chase:.65,chaseSpeed:2.25,card:.20,glow:.28,tire:.42,wave:1.15,rain:false,surge:true,night:true,deep:"#03051a",shallow:"#14143d",badge:"#9e4de0"}
+];
+const SKINS=[
+{name:"作業員",item:"あみ",uniform:"#266bd1",hat:"#ffd933",skin:"#ffcc9e",accent:"#f2f2b3",hatStyle:"helmet",body:"normal",bag:true,cape:false,speedRate:1,catchWidth:1,mudResist:1,extraLives:0,scoreMult:1,unlock:0,desc:"速さ：ふつう ／ 拾える幅：ふつう（バランス型・はじめて向き）"},
+{name:"麦わら農家",item:"ほうき",uniform:"#99854d",hat:"#edcc73",skin:"#f2bf94",accent:"#cc3333",hatStyle:"straw",body:"wide",bag:false,cape:false,speedRate:.85,catchWidth:1.3,mudResist:1,extraLives:0,scoreMult:1,unlock:0,desc:"速さ：やや遅い ／ 拾える幅：広い（×1.3・ほうきで広範囲回収）"},
+{name:"ヒーロー",item:"トング",uniform:"#d12e33",hat:"#2640bf",skin:"#ffcc9e",accent:"#ffd933",hatStyle:"cap",body:"slim",bag:false,cape:true,speedRate:1.3,catchWidth:.8,mudResist:1,extraLives:0,scoreMult:1,unlock:300,desc:"速さ：速い（×1.3） ／ 拾える幅：せまい（すばやく動いて回避）"},
+{name:"ボランティア",item:"あみ",uniform:"#f28c29",hat:"#59381f",skin:"#e6b38c",accent:"#f26699",hatStyle:"bandana",body:"normal",bag:true,cape:false,speedRate:1,catchWidth:1,mudResist:.5,extraLives:0,scoreMult:1,unlock:600,desc:"速さ・幅：ふつう ／ 特技：泥に強い（泥のスロー時間が半分！）"},
+{name:"ロボ清掃員",item:"トング",uniform:"#a6b3bf",hat:"#ccd9e6",skin:"#8c99a6",accent:"#e63333",hatStyle:"antenna",body:"wide",bag:false,cape:false,speedRate:.9,catchWidth:1.2,mudResist:1,extraLives:1,scoreMult:1.2,unlock:1000,desc:"拾える幅：広い（×1.2） ／ 特技：初期ライフ+1 ＆ ゴミ点数1.2倍！"}
+];
+const ITEMS=[
+{id:"TongsPro",name:"しっかりトング",desc:"すばやく拾える入門道具",price:200,widthAdd:.10,speedAdd:.5,scoreAdd:0,mudCut:0,color:"#59a6f2",icon:"tongs"},
+{id:"Broom",name:"竹ぼうき",desc:"広く掃ける定番の道具",price:300,widthAdd:.45,speedAdd:0,scoreAdd:0,mudCut:0,color:"#e6b84d",icon:"broom"},
+{id:"Boots",name:"長ぐつ",desc:"泥でも遅くなりにくい",price:400,widthAdd:0,speedAdd:.3,scoreAdd:0,mudCut:.8,color:"#f2cc26",icon:"boots"},
+{id:"BigNet",name:"大きなあみ",desc:"大きくすくえる特大あみ",price:600,widthAdd:.65,speedAdd:.2,scoreAdd:0,mudCut:0,color:"#4dd9b3",icon:"net"},
+{id:"GoldTongs",name:"金のトング",desc:"拾うほど点数が増える",price:800,widthAdd:.20,speedAdd:.5,scoreAdd:5,mudCut:0,color:"#ffd133",icon:"goldtongs"},
+{id:"RobotArm",name:"ロボアーム",desc:"幅・速さ・点数ぜんぶ入り",price:1200,widthAdd:.85,speedAdd:.8,scoreAdd:3,mudCut:0,color:"#bf8cf2",icon:"arm"}
+];
+const UPGRADES=[
+{id:"ExtraLife",name:"予備のライフ",effect:"ライフ +1",max:2,base:200,icon:"heart"},
+{id:"LongTime",name:"長持ちタイマー",effect:"制限時間 +10秒",max:3,base:150,icon:"clock"},
+{id:"Magnet",name:"強力じしゃく",effect:"じしゃくの時間 +2秒",max:3,base:120,icon:"magnet"},
+{id:"Lucky",name:"ラッキーお守り",effect:"パワーアップが出やすい",max:3,base:180,icon:"charm"}
+];
+const QUIZ=[{"q": "金沢でとても古くからある用水で、お城を建てるときの材料をはこんだり、長町武家屋敷跡のまちのけしきにも関わったりしている用水はどれでしょう？", "choices": ["大野庄用水", "鞍月用水", "寺津用水", "金浦用水"], "correct": 0}, {"q": "香林坊や長町の「せせらぎ通り」などを流れ、一部の場所は金沢城の外ほりとしても使われた用水はどれでしょう？", "choices": ["長坂用水", "鞍月用水", "旭用水", "泉用水"], "correct": 1}, {"q": "犀川とつながる内川から水を引き、寺町台地や旧泉野村のあたりでお米を作れるようにした用水はどれでしょう？", "choices": ["大野庄用水", "小橋用水", "長坂用水", "辰巳用水"], "correct": 2}, {"q": "犀川のいちばん上流の近くにあり、末町や土清水のまわりの台地をうるおし、今も電気をつくる水力発電や水道水にも使われている用水はどれでしょう？", "choices": ["鞍月用水", "泉用水", "金浦用水", "寺津用水"], "correct": 3}, {"q": "浅野川の左岸から水を取るただ一つの用水で、むかしこのあたりが牛坂村だったことから「牛坂用水」ともよばれた用水はどれでしょう？", "choices": ["旭用水", "大野庄用水", "長坂用水", "寺津用水"], "correct": 0}, {"q": "江戸時代の初めからある農業用水で、犀川から水を取り、増泉・泉・西泉などの田んぼをうるおし、今もまちの中で細かく分かれて流れる用水はどれでしょう？", "choices": ["辰巳用水", "泉用水", "旭用水", "小橋用水"], "correct": 1}, {"q": "元禄年間に城下町のまもりなどのためにつくられ、むかしの水車町ではお米をついたり油をしぼったりする水車をまわすのにも使われた用水はどれでしょう？", "choices": ["寺津用水", "金浦用水", "小橋用水", "鞍月用水"], "correct": 2}, {"q": "金沢の用水は、田んぼに水をやったり火事を消したりすることのほかに、むかしからどんなことにも使われてきましたか？", "choices": ["海から塩をつくるための工場をうごかすこと", "雪をとかすための温泉をわかすこと", "山のてっぺんに大きな池をつくること", "お米つきや油しぼりなどの水車や、荷物をはこぶこと"], "correct": 3}, {"q": "むかしふたをして見えなくなっていた用水を、まちの人がもう一度水の流れを見られるようにひらいた工夫はなんというでしょう？", "choices": ["開渠化（ふたをとって開いた水路にもどすこと）", "ダム化（水をせき止めて大きな湖をつくること）", "暗渠化（すべてにふたをして地下にかくすこと）", "埋め立て（土を入れて平らな道路にすること）"], "correct": 0}, {"q": "浅野川から水を取り、むかし「旧金浦郷」とよばれていたあたりの地域をうるおした、江戸時代からある用水はどれでしょう？", "choices": ["泉用水", "長坂用水", "金浦用水", "小橋用水"], "correct": 2}, {"q": "金沢のたくさんの用水は、おもにどの2つの川から水を取り入れていますか？", "choices": ["犀川と浅野川", "信濃川と利根川", "木曽川と長良川", "淀川と鴨川"], "correct": 0}, {"q": "江戸時代に金沢の用水がいくつもつくられた理由として、くらしにとても大切だった「火事」と関係があるはたらきはどれでしょう？", "choices": ["火事が起きたときに、すぐ水をくんで消すために使えること", "まち中のすべての家を水の中に浮かべること", "煙突から出るけむりを水で冷やして消すこと", "火事の原因になる太陽の光を水ではね返すこと"], "correct": 0}, {"q": "「鞍月用水」の名前がついた由来と関係が深い、金沢の地域の名前はどれでしょう？", "choices": ["鞍月", "兼六", "湯涌", "医王"], "correct": 0}, {"q": "高い台地の上まで水をはこぶために、むかしの人たちはどんな工夫をしたのでしょう？", "choices": ["川の上流の高いところから水を取り、ゆるやかなかたむきで水を流す工夫", "大きなバケツを何千人も並べて手わたしではこぶ工夫", "川の水をすべてこおらせて、ソリで山の上まで引く工夫", "海の水をくみ上げて、山の上から滝のように流す工夫"], "correct": 0}, {"q": "「大野庄用水」が金沢で特に大切にされてきた理由の一つとして、あてはまるものはどれでしょう？", "choices": ["金沢の歴史の中でとても古くからつくられ、まちの発展と深く関わってきたから", "毎年夏になると水がすべてジュースに変わるから", "日本でいちばん幅が広く、大きな船が100そう並んで通れるから", "地下1000メートルの深い場所だけを流れているから"], "correct": 0}, {"q": "「寺津用水」の近くやその流れが関わっている場所として、問題文にも出てきたのはどこでしょう？", "choices": ["末町や土清水のまわりの台地", "能登半島のいちばん先の海べ", "白山のちょうじょうの雪渓", "加賀温泉郷の旅館街"], "correct": 0}, {"q": "「旭用水」がむかし「牛坂用水」ともよばれていた理由として正しいものはどれでしょう？", "choices": ["むかしこのあたりに「牛坂村」という村があったから", "用水の中でいつもたくさんの牛が泳いでいたから", "水の流れる音が牛のなき声にそっくりだったから", "牛の角の形にそっくりな水路だったから"], "correct": 0}, {"q": "「泉用水」のように、まちの中で細かく枝分かれして流れている用水には、どんなよいところがあるでしょう？", "choices": ["広い範囲の田んぼやまちのあちこちへ水を届けやすいこと", "水が一か所に集まりすぎて、いつも洪水になりやすいこと", "迷路のようになって、魚が外に出られなくなること", "水がまったく流れなくなり、池のようになること"], "correct": 0}, {"q": "「小橋用水」の近くにあったとされる「水車町」という地名から、むかしどんな仕事がさかんだったことがわかりますか？", "choices": ["水車の力を利用してお米をついたり油をしぼったりする仕事", "自動車のタイヤやエンジンを組み立てる仕事", "飛行機を飛ばすための滑走路をつくる仕事", "宇宙ロケットの燃料をつくる仕事"], "correct": 0}, {"q": "「金浦用水」が水を取り入れている川はどれでしょう？", "choices": ["浅野川", "手取川", "梯川", "大聖寺川"], "correct": 0}, {"q": "用水にゴミや危険なものをすてないことが大切な理由として、いちばんあてはまるものはどれでしょう？", "choices": ["水がつまったりよごれたりすると、まちの安全や生き物・くらしにこまる人がでるから", "ゴミをすてると用水の水が一瞬で消えてなくなるから", "用水の水がすべて海水に変わってしまうから", "ゴミが石に変わって道が通れなくなるから"], "correct": 0}, {"q": "用水のそばを歩くときに、安全に気をつけることとして正しいものはどれでしょう？", "choices": ["水路のふちに近づきすぎたり、乗り出したりせず、ゆずり合って歩くこと", "水の流れの速さを確かめるために、いつも水の中に入って歩くこと", "柵（さく）の上にのぼってバランスをとりながら歩くこと", "友だちとふざけて水路の近くで押し合いをすること"], "correct": 0}, {"q": "金沢の用水が「まちの宝」や「うるおいのある風景」とよばれるのはなぜでしょう？", "choices": ["むかしからの歴史がつまっていて、水の音や緑がまちに心地よさをあたえているから", "すべての用水の底に金や銀の宝物がうめられているから", "用水の水を飲むと誰でも空を飛べるようになるから", "一年中ずっと氷がはっていてスケートができるから"], "correct": 0}, {"q": "「長坂用水」が水を届けた地域として、問題文にあるものはどれでしょう？", "choices": ["寺町台地や旧泉野村のあたり", "金沢港の海の真ん中", "千里浜なぎさドライブウェイ", "五箇山の合掌造り集落"], "correct": 0}, {"q": "「大野庄用水」や「鞍月用水」など、いろいろな用水が金沢のあちこちにあることで、まちはどうなったでしょう？", "choices": ["田んぼや生活、城下町のしくみなど、いろいろな場所で水を使えるようになった", "まち中がいつも水びたしになって人が住めなくなった", "川の水がすべてなくなって魚がいなくなった", "どの家も井戸をほる必要がまったくなくなった"], "correct": 0}, {"q": "むかしお米をついたり油をしぼったりするときに「水車」が使われたのはなぜでしょう？", "choices": ["流れる水の力を利用すると、人の力や動物だけではたいへんな作業を助けられるから", "水車をまわすとテレビやゲーム機の電気がつくれたから", "水車の羽根で空を飛ぶ練習をするためだったから", "水を温めてお風呂にするためだったから"], "correct": 0}, {"q": "用水の「開渠化」が行われたとき、まちの人にとってどんなうれしい変化があったでしょう？", "choices": ["ふたの下にかくれていた水の流れが再び見え、金沢らしいうるおいのある風景がもどったこと", "用水の上に大きなビルを建てられるようになったこと", "用水の水がすべてお湯に変わって足湯ができたこと", "用水がなくなって駐車場が10倍に増えたこと"], "correct": 0}, {"q": "金沢の用水について、むかしの人と今の人のつながりをあらわす文としていちばんふさわしいのはどれでしょう？", "choices": ["むかしの人がくらしのために作った用水を、今の人も大切に守りながら活かしている", "むかしの人が作った用水は、今はすべてこわされて一つも残っていない", "用水は最近になってロボットが1日で作った新しい川である", "むかしの人は用水を使わず、今の人も用水の存在を知らない"], "correct": 0}, {"q": "次のうち、問題文で紹介された「金沢の用水」の名前ではないものはどれでしょう？", "choices": ["琵琶湖疏水", "大野庄用水", "鞍月用水", "寺津用水"], "correct": 0}, {"q": "「寺津用水」が現在も役立っているはたらきとして、問題文に書かれているものはどれでしょう？", "choices": ["電気をつくる水力発電や水道水", "新幹線を動かすための蒸気エンジン", "海の波を大きくするための装置", "雪を降らせるための人工雪づくり"], "correct": 0}];
+
+/* ===== セーブ ===== */
+const SAVE_KEY="seisouSimSaveV1";
+let S={quizPt:0,gamePt:0,high:0,owned:[],equip:null,upgrades:{},skin:0,stage:0,cleared:[],best:{},sound:true};
+try{const raw=localStorage.getItem(SAVE_KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}}
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rand=(a,b)=>a+Math.random()*(b-a);
+const skin=()=>SKINS[clamp(S.skin,0,SKINS.length-1)];
+const stage=()=>STAGES[clamp(S.stage,0,STAGES.length-1)];
+const equipped=()=>ITEMS.find(i=>i.id===S.equip&&S.owned.includes(i.id))||null;
+const upLv=id=>S.upgrades[id]||0;
+function perfStats(){const sk=skin(),it=equipped();return{speed:5*sk.speedRate+(it?it.speedAdd:0),width:.8*sk.catchWidth+(it?it.widthAdd:0),charSpeed:5*sk.speedRate,charWidth:.8*sk.catchWidth,itemSpeed:it?it.speedAdd:0,itemWidth:it?it.widthAdd:0};}
+
+/* ===== 音（WebAudio生成） ===== */
+let AC=null;
+function audio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC;}
+function tone(freq,dur,type,vol,slideTo,delay){if(!S.sound)return;const ac=audio();if(!ac)return;const t=ac.currentTime+(delay||0);const o=ac.createOscillator(),g=ac.createGain();o.type=type||"sine";o.frequency.setValueAtTime(freq,t);if(slideTo)o.frequency.exponentialRampToValueAtTime(Math.max(30,slideTo),t+dur);g.gain.setValueAtTime(vol||.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.02);}
+const sfx={
+click:()=>tone(660,.07,"triangle",.08,880),
+trash:combo=>{const f=520+Math.min(combo,20)*28;tone(f,.12,"triangle",.13,f*1.5);tone(f*2,.08,"sine",.05);},
+mud:()=>tone(180,.28,"sawtooth",.07,70),
+hit:()=>{tone(140,.3,"square",.12,55);tone(90,.35,"sawtooth",.08,45,.02);},
+power:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.16,"triangle",.11,null,i*.07)),
+buy:()=>[784,988,1319].forEach((f,i)=>tone(f,.18,"triangle",.12,null,i*.08)),
+good:()=>[659,784,1047].forEach((f,i)=>tone(f,.18,"triangle",.12,null,i*.09)),
+bad:()=>tone(220,.3,"triangle",.1,150),
+fever:()=>[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,.2,"square",.06,null,i*.06)),
+warn:()=>{tone(880,.16,"square",.07);tone(880,.16,"square",.07,null,.22);},
+count:go=>tone(go?1047:523,go?.4:.16,"triangle",.13)
+};
+function updateSoundBtn(){$("soundBtn").textContent="音："+(S.sound?"ON":"OFF");}
+$("soundBtn").addEventListener("click",()=>{S.sound=!S.sound;save();updateSoundBtn();if(S.sound)sfx.click();});
+updateSoundBtn();
+
+/* ===== 画面遷移 ===== */
+let currentScreen="scrMenu";
+function show(id){document.querySelectorAll(".screen").forEach(el=>el.classList.toggle("on",el.id===id));currentScreen=id;$("hud").classList.remove("on");$("pauseBtn").style.display="none";}
+document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>{sfx.click();renderMenu();show("scrMenu");}));
+function pointsHTML(){return `<span class="pill">クイズポイント <b>${S.quizPt} pt</b></span><span class="pill">ゲームポイント <b>${S.gamePt} pt</b></span><span class="pill">ハイスコア <b>${S.high}</b></span>`;}
+function renderMenu(){$("menuPoints").innerHTML=pointsHTML();}
+$("btnStart").addEventListener("click",()=>{sfx.click();renderChars();show("scrChar");});
+$("btnHow").addEventListener("click",()=>{sfx.click();show("scrHow");});
+$("btnQuiz").addEventListener("click",()=>{sfx.click();startQuiz();});
+$("btnShop").addEventListener("click",()=>{sfx.click();renderShop();show("scrShop");});
+$("btnCharNext").addEventListener("click",()=>{sfx.click();renderStages();show("scrStage");});
+$("btnStageBack").addEventListener("click",()=>{sfx.click();renderChars();show("scrChar");});
+renderMenu();
+
+/* ===== 絵を描く部品 ===== */
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function circle(c,x,y,r,fill){c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill();}}
+function ellipse(c,x,y,rx,ry,fill,rot){c.beginPath();c.ellipse(x,y,rx,ry,rot||0,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill();}}
+function drawCharacter(c,x,y,scale,sk,toolIcon,t,tilt){
+ c.save();c.translate(x,y);c.rotate(tilt||0);c.scale(scale,scale);
+ const bobY=Math.sin(t*3.2)*2;c.translate(0,bobY);
+ const bw=sk.body==="wide"?34:sk.body==="slim"?24:29;
+ if(sk.cape){c.fillStyle=sk.accent;c.beginPath();c.moveTo(-bw*.7,-6);c.quadraticCurveTo(-bw-20,34,-bw*.4,58);c.lineTo(bw*.5,54);c.quadraticCurveTo(bw*.2,20,bw*.6,-8);c.closePath();c.fill();}
+ // 脚と長ぐつ
+ c.fillStyle="#24425e";rr(c,-bw*.55,34,bw*.42,30,7);c.fill();rr(c,bw*.13,34,bw*.42,30,7);c.fill();
+ c.fillStyle="#173a52";rr(c,-bw*.62,58,bw*.55,11,5);c.fill();rr(c,bw*.07,58,bw*.55,11,5);c.fill();
+ // 体
+ const g=c.createLinearGradient(0,-24,0,44);g.addColorStop(0,sk.uniform);g.addColorStop(1,"#123a5c");
+ c.fillStyle=g;rr(c,-bw,-22,bw*2,62,16);c.fill();
+ c.fillStyle="rgba(255,255,255,.85)";rr(c,-bw,20,bw*2,8,4);c.fill();
+ circle(c,0,2,7,sk.accent);
+ // 腕
+ c.strokeStyle=sk.uniform;c.lineWidth=13;c.lineCap="round";
+ c.beginPath();c.moveTo(-bw+3,-10);c.quadraticCurveTo(-bw-14,12,-bw-8,30);c.stroke();
+ c.beginPath();c.moveTo(bw-3,-10);c.quadraticCurveTo(bw+16,8,bw+20,24);c.stroke();
+ circle(c,-bw-8,32,8,sk.skin);circle(c,bw+21,26,8,sk.skin);
+ if(sk.bag){c.fillStyle="rgba(190,235,255,.9)";ellipse(c,-bw-16,48,15,19,"rgba(190,235,255,.9)");c.strokeStyle="rgba(90,170,220,.9)";c.lineWidth=2;c.stroke();}
+ // 頭
+ circle(c,0,-44,24,sk.skin);
+ circle(c,-8,-42,3,"#20303c");circle(c,8,-42,3,"#20303c");
+ c.strokeStyle="#20303c";c.lineWidth=2.4;c.beginPath();c.arc(0,-36,8,.25,Math.PI-.25);c.stroke();
+ ellipse(c,-15,-35,5,3.4,"rgba(255,140,160,.55)");ellipse(c,15,-35,5,3.4,"rgba(255,140,160,.55)");
+ // 帽子
+ c.fillStyle=sk.hat;
+ if(sk.hatStyle==="helmet"){c.beginPath();c.arc(0,-50,25,Math.PI,0);c.fill();rr(c,-29,-54,58,8,4);c.fill();c.fillStyle="rgba(255,255,255,.5)";rr(c,-16,-72,10,18,5);c.fill();}
+ else if(sk.hatStyle==="straw"){ellipse(c,0,-58,38,10,sk.hat);c.beginPath();c.arc(0,-58,19,Math.PI,0);c.fill();c.fillStyle=sk.accent;rr(c,-19,-62,38,7,3);c.fill();}
+ else if(sk.hatStyle==="cap"){c.beginPath();c.arc(0,-52,24,Math.PI,0);c.fill();ellipse(c,14,-52,24,7,sk.hat);circle(c,0,-75,5,sk.accent);}
+ else if(sk.hatStyle==="bandana"){c.beginPath();c.arc(0,-48,25,Math.PI*.95,Math.PI*2.05);c.fill();c.fillStyle=sk.accent;rr(c,-25,-58,50,9,4);c.fill();circle(c,24,-52,6,sk.accent);}
+ else if(sk.hatStyle==="antenna"){rr(c,-23,-74,46,30,12);c.fill();c.strokeStyle=sk.accent;c.lineWidth=4;c.beginPath();c.moveTo(0,-74);c.lineTo(0,-92);c.stroke();circle(c,0,-96,6,"#ff5252");c.fillStyle="#20303c";rr(c,-14,-58,28,9,4);c.fill();}
+ // 道具
+ if(toolIcon)drawTool(c,bw+30,8,1.05,toolIcon,t);
+ c.restore();
+}
+function drawTool(c,x,y,scale,icon,t){
+ c.save();c.translate(x,y);c.scale(scale,scale);c.rotate(Math.sin(t*2.4)*.06);
+ c.lineCap="round";c.lineJoin="round";
+ if(icon==="tongs"||icon==="goldtongs"){
+  const col=icon==="goldtongs"?"#ffc21f":"#9fb6c6",edge=icon==="goldtongs"?"#a86e00":"#5b7484";
+  c.strokeStyle=edge;c.lineWidth=9;c.beginPath();c.moveTo(-4,-34);c.lineTo(-13,24);c.moveTo(6,-34);c.lineTo(15,24);c.stroke();
+  c.strokeStyle=col;c.lineWidth=5.5;c.beginPath();c.moveTo(-4,-34);c.lineTo(-13,24);c.moveTo(6,-34);c.lineTo(15,24);c.stroke();
+  ellipse(c,-15,31,8,11,col,.25);ellipse(c,17,31,8,11,col,-.25);
+  circle(c,1,-36,7,edge);
+  if(icon==="goldtongs"){c.fillStyle="#fff3b0";[[24,-18],[-24,2],[18,14]].forEach(p=>{c.beginPath();c.moveTo(p[0],p[1]-8);c.lineTo(p[0]+3,p[1]);c.lineTo(p[0],p[1]+8);c.lineTo(p[0]-3,p[1]);c.closePath();c.fill();});}
+ }else if(icon==="broom"){
+  c.strokeStyle="#a9743a";c.lineWidth=8;c.beginPath();c.moveTo(10,-38);c.lineTo(-2,8);c.stroke();
+  c.fillStyle="#e8c15a";c.beginPath();c.moveTo(-16,6);c.lineTo(14,6);c.lineTo(24,40);c.lineTo(-26,40);c.closePath();c.fill();
+  c.strokeStyle="#c79a2e";c.lineWidth=3;for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(i*6,10);c.lineTo(i*10,38);c.stroke();}
+  c.fillStyle="#8a5a24";rr(c,-17,2,32,9,4);c.fill();
+ }else if(icon==="boots"){
+  c.fillStyle="#ffd21f";rr(c,-24,-34,20,52,7);c.fill();rr(c,4,-34,20,52,7);c.fill();
+  rr(c,-27,12,30,15,6);c.fill();rr(c,1,12,30,15,6);c.fill();
+  c.fillStyle="rgba(255,255,255,.55)";rr(c,-19,-30,6,38,3);c.fill();rr(c,9,-30,6,38,3);c.fill();
+  c.fillStyle="#e0a800";rr(c,-27,23,30,6,3);c.fill();rr(c,1,23,30,6,3);c.fill();
+ }else if(icon==="net"){
+  c.strokeStyle="#8a5a24";c.lineWidth=8;c.beginPath();c.moveTo(-16,42);c.lineTo(2,8);c.stroke();
+  c.fillStyle="rgba(160,235,255,.4)";ellipse(c,8,-14,30,30,"rgba(160,235,255,.4)");
+  c.strokeStyle="#dff6ff";c.lineWidth=2;for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(8+i*12,-42);c.quadraticCurveTo(8+i*16,-14,8+i*12,14);c.stroke();c.beginPath();c.moveTo(-20,-14+i*12);c.quadraticCurveTo(8,-14+i*16,36,-14+i*12);c.stroke();}
+  c.strokeStyle="#2e9e7a";c.lineWidth=6;c.beginPath();c.arc(8,-14,30,0,Math.PI*2);c.stroke();
+ }else if(icon==="arm"){
+  c.strokeStyle="#7d8fa3";c.lineWidth=15;c.beginPath();c.moveTo(-18,38);c.lineTo(-6,2);c.lineTo(14,-20);c.stroke();
+  c.strokeStyle="#c7d6e4";c.lineWidth=9;c.beginPath();c.moveTo(-18,38);c.lineTo(-6,2);c.lineTo(14,-20);c.stroke();
+  circle(c,-6,2,11,"#5b7484");circle(c,-6,2,6,"#ffd94d");circle(c,14,-20,10,"#5b7484");
+  c.strokeStyle="#9fb6c6";c.lineWidth=7;c.beginPath();c.moveTo(14,-20);c.lineTo(30,-36);c.moveTo(14,-20);c.lineTo(34,-14);c.stroke();
+  circle(c,-20,42,12,"#5b7484");
+ }else if(icon==="heart"){
+  c.fillStyle="#ff5f7a";c.beginPath();c.moveTo(0,34);c.bezierCurveTo(-42,6,-34,-30,-14,-30);c.bezierCurveTo(-4,-30,0,-22,0,-16);c.bezierCurveTo(0,-22,4,-30,14,-30);c.bezierCurveTo(34,-30,42,6,0,34);c.fill();
+  c.fillStyle="#fff";rr(c,-5,-18,10,30,3);c.fill();rr(c,-15,-8,30,10,3);c.fill();
+ }else if(icon==="clock"){
+  circle(c,0,0,34,"#eaf7ff");c.strokeStyle="#2e9e7a";c.lineWidth=7;c.beginPath();c.arc(0,0,34,0,Math.PI*2);c.stroke();
+  c.strokeStyle="#17425e";c.lineWidth=6;c.beginPath();c.moveTo(0,0);c.lineTo(0,-22);c.moveTo(0,0);c.lineTo(16,8);c.stroke();circle(c,0,0,5,"#17425e");
+ }else if(icon==="magnet"){
+  c.strokeStyle="#e04848";c.lineWidth=17;c.beginPath();c.arc(0,-4,24,Math.PI,0);c.lineTo(24,26);c.moveTo(-24,-4);c.lineTo(-24,26);c.stroke();
+  c.fillStyle="#eaf7ff";rr(c,-33,20,18,16,3);c.fill();rr(c,15,20,18,16,3);c.fill();
+ }else if(icon==="charm"){
+  c.strokeStyle="#c0392b";c.lineWidth=4;c.beginPath();c.moveTo(-18,-38);c.quadraticCurveTo(0,-22,18,-38);c.stroke();
+  const g=c.createLinearGradient(0,-24,0,38);g.addColorStop(0,"#ff8fa3");g.addColorStop(1,"#d63a5c");c.fillStyle=g;rr(c,-22,-24,44,60,12);c.fill();
+  c.strokeStyle="#ffd94d";c.lineWidth=3;rr(c,-22,-24,44,60,12);c.stroke();
+  c.fillStyle="#fff";c.font="900 30px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("守",0,7);
+ }
+ c.restore();
+}
+function miniCanvas(w,h,draw){const cv=document.createElement("canvas");cv.width=w*2;cv.height=h*2;cv.style.width=w+"px";cv.style.height=h+"px";const c=cv.getContext("2d");c.scale(2,2);draw(c,w,h);return cv;}
+function effectLines(it){const L=[];if(it.widthAdd)L.push("拾える幅 +"+it.widthAdd.toFixed(2));if(it.speedAdd)L.push("速さ +"+it.speedAdd.toFixed(1));if(it.scoreAdd)L.push("ゴミ1こ +"+it.scoreAdd+"点");if(it.mudCut)L.push("泥スロー -"+it.mudCut.toFixed(1)+"秒");return L;}
+
+/* ===== キャラ選択 ===== */
+function renderChars(){
+ const grid=$("charGrid");grid.innerHTML="";
+ SKINS.forEach((sk,i)=>{
+  const unlocked=S.high>=sk.unlock;
+  const card=document.createElement("div");card.className="card"+(S.skin===i?" sel":"")+(unlocked?"":" locked");
+  card.style.animationDelay=(i*.07)+"s";card.style.cursor=unlocked?"pointer":"default";
+  card.appendChild(miniCanvas(120,150,(c,w,h)=>drawCharacter(c,w/2,h/2+6,.92,sk,sk.item==="ほうき"?"broom":sk.item==="トング"?"tongs":"net",1.2,0)));
+  const h=document.createElement("h3");h.textContent=sk.name;card.appendChild(h);
+  const p=document.createElement("p");p.textContent=unlocked?sk.desc:("ハイスコア "+sk.unlock+" で解放");card.appendChild(p);
+  const s=document.createElement("p");s.className="statLine";s.textContent="初期アイテム："+sk.item+(S.skin===i?"　★選択中":"");card.appendChild(s);
+  if(unlocked)card.addEventListener("click",()=>{S.skin=i;save();sfx.click();renderChars();});
+  grid.appendChild(card);
+ });
+}
+/* ===== ステージ選択 ===== */
+function stageUnlocked(i){return i===0||S.cleared.includes(i-1);}
+function renderStages(){
+ const grid=$("stageGrid");grid.innerHTML="";
+ STAGES.forEach((st,i)=>{
+  const unlocked=stageUnlocked(i),cleared=S.cleared.includes(i);
+  const card=document.createElement("div");card.className="card"+(unlocked?"":" locked");
+  card.style.animationDelay=(i*.06)+"s";card.style.cursor=unlocked?"pointer":"default";
+  card.style.borderTop="8px solid "+st.badge;
+  card.innerHTML=`<span class="badge" style="background:${st.badge};color:#fff">${st.district}</span> ${cleared?'<span class="badge gold">クリア済み</span>':""}
+   <h3>${unlocked?st.name:"？？？（前の地区をクリア）"}</h3>
+   <p>${unlocked?st.subtitle:""}</p>
+   <p class="statLine">${st.diff}　目標 ${st.target}点 / ${st.time}秒</p>
+   <p>${unlocked?st.gimmick:""}</p>
+   <p class="statLine">ベスト：${S.best[i]||0}点</p>`;
+  if(unlocked)card.addEventListener("click",()=>{sfx.click();startGame(i);});
+  grid.appendChild(card);
+ });
+}
+/* ===== ショップ ===== */
+function renderShop(){
+ $("shopPoints").innerHTML=pointsHTML();
+ const sk=skin(),it=equipped(),perf=perfStats();
+ const hero=$("shopHero");hero.innerHTML="";
+ const wrap=document.createElement("div");wrap.style.display="flex";wrap.style.gap="16px";wrap.style.alignItems="center";wrap.style.flexWrap="wrap";
+ wrap.appendChild(miniCanvas(130,160,(c,w,h)=>{const g=c.createRadialGradient(w/2,h/2,8,w/2,h/2,78);g.addColorStop(0,"rgba(255,240,170,.75)");g.addColorStop(1,"rgba(255,240,170,0)");c.fillStyle=g;c.fillRect(0,0,w,h);drawCharacter(c,w/2,h/2+8,.98,sk,it?it.icon:(sk.item==="ほうき"?"broom":sk.item==="トング"?"tongs":"net"),1.4,0);}));
+ const info=document.createElement("div");info.style.flex="1";info.style.minWidth="220px";
+ info.innerHTML=`<h3 style="margin:0 0 4px">${sk.name}　装備：${it?it.name:sk.item+"（初期アイテム）"}</h3>
+  <p class="statLine">性能（キャラ + 道具）</p>
+  <p>速さ ${perf.charSpeed.toFixed(1)} + ${perf.itemSpeed.toFixed(1)} = <b>${perf.speed.toFixed(1)}</b>　／　拾える幅 ${perf.charWidth.toFixed(2)} + ${perf.itemWidth.toFixed(2)} = <b>${perf.width.toFixed(2)}</b></p>`;
+ if(it){const b=document.createElement("button");b.className="btn blue small";b.textContent="初期アイテムに戻す";b.addEventListener("click",()=>{S.equip=null;save();sfx.click();renderShop();});info.appendChild(b);}
+ wrap.appendChild(info);hero.appendChild(wrap);
+ const ig=$("itemGrid");ig.innerHTML="";
+ ITEMS.forEach((item,idx)=>{
+  const owned=S.owned.includes(item.id),eq=S.equip===item.id,afford=S.quizPt>=item.price;
+  const card=document.createElement("div");card.className="card"+(eq?" sel":"");card.style.animationDelay=(idx*.06)+"s";
+  card.style.borderTop="8px solid "+item.color;
+  card.appendChild(miniCanvas(110,96,(c,w,h)=>{const g=c.createRadialGradient(w/2,h/2,6,w/2,h/2,52);g.addColorStop(0,"rgba(255,255,255,.5)");g.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=g;c.fillRect(0,0,w,h);drawTool(c,w/2,h/2,.95,item.icon,1);}));
+  const body=document.createElement("div");
+  body.innerHTML=`<h3>${item.name} ${eq?'<span class="badge gold">★ 装備中</span>':owned?'<span class="badge">所持済み</span>':""}</h3>
+   <p>${item.desc}</p><p class="statLine">${effectLines(item).join("<br>")}</p>
+   <p class="price${!owned&&!afford?" lack":""}">${item.price} pt${!owned&&!afford?"（あと"+(item.price-S.quizPt)+"pt）":""}</p>`;
+  card.appendChild(body);
+  const btn=document.createElement("button");btn.className="btn small buyBtn "+(eq?"gray":owned?"blue":afford?"green":"gray");
+  btn.textContent=eq?"装備中":owned?"装備する":afford?"買う":"ポイント不足";btn.disabled=eq||(!owned&&!afford);
+  btn.addEventListener("click",()=>{
+   if(owned){S.equip=item.id;save();sfx.click();renderShop();return;}
+   if(S.quizPt<item.price)return;
+   S.quizPt-=item.price;S.owned.push(item.id);S.equip=item.id;save();sfx.buy();renderShop();
+  });
+  card.appendChild(btn);ig.appendChild(card);
+ });
+ const ug=$("upgradeGrid");ug.innerHTML="";
+ UPGRADES.forEach((up,idx)=>{
+  const lv=upLv(up.id),maxed=lv>=up.max,price=up.base*(lv+1),afford=S.gamePt>=price;
+  const card=document.createElement("div");card.className="card";card.style.animationDelay=(idx*.06)+"s";
+  card.appendChild(miniCanvas(96,84,(c,w,h)=>drawTool(c,w/2,h/2,.9,up.icon,1)));
+  const dots="●".repeat(lv)+"○".repeat(up.max-lv);
+  const body=document.createElement("div");
+  body.innerHTML=`<h3>${up.name} <span style="color:#ffd94d">${dots}</span></h3><p>${up.effect}${maxed?"（最大）":" → 次のレベルでさらに強化"}</p>
+   <p class="price${!maxed&&!afford?" lack":""}">${maxed?"MAX":price+" pt"+(!afford?"（あと"+(price-S.gamePt)+"pt）":"")}</p>`;
+  card.appendChild(body);
+  const btn=document.createElement("button");btn.className="btn small buyBtn "+(maxed?"gray":afford?"green":"gray");
+  btn.textContent=maxed?"強化済み（最大）":"強化する";btn.disabled=maxed||!afford;
+  btn.addEventListener("click",()=>{if(S.gamePt<price||maxed)return;S.gamePt-=price;S.upgrades[up.id]=lv+1;save();sfx.buy();renderShop();});
+  card.appendChild(btn);ug.appendChild(card);
+ });
+}
+/* ===== クイズ（Quiz.cs の30問から5問、1問正解100pt） ===== */
+let quizState=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startQuiz(){
+ const idx=shuffle(QUIZ.map((_,i)=>i)).slice(0,5);
+ quizState={idx,pos:0,score:0,answered:false};
+ show("scrQuiz");showQuestion();
+}
+function showQuestion(){
+ const q=QUIZ[quizState.idx[quizState.pos]];
+ quizState.answered=false;
+ $("quizInfo").textContent=`第${quizState.pos+1}問 / 5問　正解 ${quizState.score}問　クイズポイント ${S.quizPt} pt`;
+ $("quizQ").textContent=q.q;
+ $("quizFeedback").textContent="";
+ const box=$("quizChoices");box.innerHTML="";
+ shuffle(q.choices.map((text,i)=>({text,ok:i===q.correct}))).forEach(ch=>{
+  const b=document.createElement("button");b.className="choice";b.textContent=ch.text;
+  b.addEventListener("click",()=>{
+   if(quizState.answered)return;quizState.answered=true;
+   [...box.children].forEach(el=>el.disabled=true);
+   if(ch.ok){quizState.score++;S.quizPt+=100;save();b.classList.add("good");$("quizFeedback").textContent="正解！ +100pt";$("quizFeedback").style.color="#7dffb0";sfx.good();}
+   else{b.classList.add("bad");$("quizFeedback").textContent="不正解… 正解は「"+q.choices[q.correct]+"」";$("quizFeedback").style.color="#ffb3b3";sfx.bad();}
+   setTimeout(()=>{quizState.pos++;if(quizState.pos>=5)finishQuiz();else showQuestion();},1500);
+  });
+  box.appendChild(b);
+ });
+}
+function finishQuiz(){
+ $("quizInfo").textContent="クイズ終了";
+ $("quizQ").innerHTML=`5問中 <b>${quizState.score}問</b> 正解！<br>クイズポイントは <b>${S.quizPt} pt</b> になりました。ショップで道具を買おう。`;
+ const box=$("quizChoices");box.innerHTML="";
+ const b1=document.createElement("button");b1.className="btn orange";b1.textContent="ショップへ";b1.addEventListener("click",()=>{sfx.click();renderShop();show("scrShop");});
+ const b2=document.createElement("button");b2.className="btn blue";b2.textContent="もう一度クイズ";b2.addEventListener("click",()=>{sfx.click();startQuiz();});
+ const b3=document.createElement("button");b3.className="btn gray";b3.textContent="メニューへ";b3.addEventListener("click",()=>{sfx.click();renderMenu();show("scrMenu");});
+ box.append(b1,b2,b3);$("quizFeedback").textContent="";
+}
+
+/* ===== ゲーム本編 ===== */
+const cv=$("cv"),ctx=cv.getContext("2d");
+let VW=0,VH=0,DPR=1;
+function resize(){DPR=Math.min(window.devicePixelRatio||1,2);VW=window.innerWidth;VH=window.innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+window.addEventListener("resize",resize);resize();
+
+let G=null; // ゲーム状態
+let bgStage=STAGES[0],bgTime=0;
+const bubbles=Array.from({length:42},()=>({x:Math.random(),y:Math.random(),r:rand(2,9),s:rand(.015,.05),w:rand(0,6.28)}));
+const particles=[],popups=[],ripples=[];
+function burst(x,y,color,n,power){for(let i=0;i<(n||12);i++){const a=Math.random()*Math.PI*2,v=rand(40,power||190);particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,life:rand(.4,.9),t:0,r:rand(2.5,6),color});}}
+function popup(x,y,text,color,size){popups.push({x,y,text,color:color||"#fff",size:size||26,t:0});}
+
+function startGame(stageIndex){
+ S.stage=stageIndex;save();
+ const st=stage(),sk=skin(),perf=perfStats();
+ G={st,sk,perf,phase:"count",countT:0,elapsed:0,
+   timeLeft:st.time+10*upLv("LongTime"),maxTime:st.time+10*upLv("LongTime"),
+   lives:3+upLv("ExtraLife")+sk.extraLives,score:0,combo:0,bestCombo:0,comboTimer:0,trash:0,
+   fever:0,magnet:0,magnetMax:0,shield:false,slow:0,slowDur:0,
+   px:VW/2,targetX:VW/2,py:0,vx:0,keys:{},entities:[],spawnT:.4,pickupT:8*(1-.18*upLv("Lucky"))*rand(.7,1.3),
+   surgeT:11,surgeWarn:0,surgeActive:0,shake:0,flash:0,flashColor:"255,60,60",goalShown:false,paused:false,over:false};
+ bgStage=st;
+ document.querySelectorAll(".screen").forEach(el=>el.classList.remove("on"));
+ currentScreen="game";$("hud").classList.add("on");$("pauseBtn").style.display="block";$("pauseBtn").textContent="一時停止";
+ updateHud();showCenter("3");
+}
+function showCenter(text,color){const el=$("centerMsg");el.textContent=text;el.style.color=color||"#fff";el.style.display="flex";}
+function hideCenter(){$("centerMsg").style.display="none";}
+$("pauseBtn").addEventListener("click",()=>{
+ if(!G||G.over)return;G.paused=!G.paused;$("pauseBtn").textContent=G.paused?"再開":"一時停止";
+ if(G.paused)showCenter("一時停止");else hideCenter();sfx.click();
+});
+/* 入力 */
+let dragging=false;
+cv.addEventListener("pointerdown",e=>{dragging=true;if(G)G.targetX=e.clientX;audio();});
+window.addEventListener("pointermove",e=>{if(dragging&&G)G.targetX=e.clientX;});
+window.addEventListener("pointerup",()=>dragging=false);
+window.addEventListener("pointercancel",()=>dragging=false);
+window.addEventListener("keydown",e=>{if(G)G.keys[e.key.toLowerCase()]=true;if(["arrowleft","arrowright"," "].includes(e.key.toLowerCase()))e.preventDefault();});
+window.addEventListener("keyup",e=>{if(G)G.keys[e.key.toLowerCase()]=false;});
+document.addEventListener("touchmove",e=>e.preventDefault(),{passive:false});
+
+function multiplier(){const m=G.combo<5?1:G.combo<10?2:G.combo<15?3:4;return G.fever>0?m*2:m;}
+function addCombo(){G.combo++;G.comboTimer=2.5;G.bestCombo=Math.max(G.bestCombo,G.combo);
+ if(G.combo>=15&&G.fever<=0){G.fever=7;sfx.fever();showCenter("FEVER!!","#ff9de2");setTimeout(()=>{if(G&&!G.paused)hideCenter();},1000);burst(G.px,G.py-60,"#ff9de2",36,280);}}
+function resetCombo(){G.combo=0;G.comboTimer=0;}
+function useShield(x,y){if(!G.shield)return false;G.shield=false;popup(x,y,"ガード！","#8fe3ff",30);burst(x,y,"#8fe3ff",18,220);sfx.power();return true;}
+
+function spawnEntity(){
+ const st=G.st,roll=Math.random();let kind;
+ const fever=G.fever>0;
+ if(!fever&&roll<st.mud)kind="mud";
+ else if(!fever&&roll<st.mud+st.obs)kind=(Math.random()<st.tire)?"tire":(Math.random()<.5?"rock":"log");
+ else{const r=Math.random();kind=r<st.glow?"glow":r<st.glow+st.card?"cardboard":["can","bottle","bag","paper"][Math.floor(Math.random()*4)];}
+ const rampD=G.elapsed/60,speedRate=Math.min(3,1+rampD*.8);
+ const surgeMul=G.surgeActive>0?1.65:1;
+ G.entities.push({kind,x:rand(46,VW-46),baseX:0,y:-50,vy:rand(150,340)*st.speed*speedRate*surgeMul,
+   rot:rand(-.4,.4),spin:rand(-1.2,1.2),seed:rand(0,6.28),chase:["rock","log","tire"].includes(kind)&&Math.random()<st.chase,dead:false});
+ const e=G.entities[G.entities.length-1];e.baseX=e.x;
+}
+function spawnPickup(){
+ const kinds=["magnet","shield","clock","gold"];const r=Math.random();
+ const kind=r<.3?"shield":r<.6?"magnet":r<.85?"clock":"gold";
+ G.entities.push({kind:"pickup_"+kind,x:rand(46,VW-46),baseX:0,y:-50,vy:170,rot:0,spin:0,seed:rand(0,6.28),dead:false});
+ G.entities[G.entities.length-1].baseX=G.entities[G.entities.length-1].x;
+}
+function entityRadius(e){return e.kind==="tire"?40:e.kind==="cardboard"?34:e.kind==="mud"?34:28;}
+function collect(e){
+ const x=e.x,y=e.y;
+ if(e.kind.startsWith("pickup_")){
+  const kind=e.kind.slice(7);sfx.power();burst(x,y,"#ffe97a",20,240);
+  if(kind==="magnet"){G.magnetMax=6+2*upLv("Magnet");G.magnet=G.magnetMax;popup(x,y,"じしゃく！","#ff9de2",32);}
+  else if(kind==="shield"){G.shield=true;popup(x,y,"シールド！","#8fe3ff",32);}
+  else if(kind==="clock"){G.timeLeft+=5;popup(x,y,"+5秒","#7dffb0",34);}
+  else{addCombo();const pts=50*multiplier();G.score+=pts;popup(x,y,"★"+pts,"#ffd94d",40);}
+  return;
+ }
+ if(e.kind==="mud"){
+  if(useShield(x,y))return;
+  resetCombo();sfx.mud();burst(x,y,"#8a6a42",16,180);popup(x,y,"ぬるっ…","#e8c9a0",28);G.shake=Math.max(G.shake,.18);
+  const it=equipped();const dur=Math.max(.3,2*G.sk.mudResist-(it?it.mudCut:0));
+  G.slow=dur;G.slowDur=dur;return;
+ }
+ if(["rock","log","tire"].includes(e.kind)){
+  if(useShield(x,y))return;
+  G.lives--;resetCombo();sfx.hit();burst(x,y,"#ff6b5e",24,260);popup(x,y,"-5","#ff8f8f",36);
+  G.score=Math.max(0,G.score-5);G.shake=Math.max(G.shake,.45);G.flash=.5;G.flashColor="255,50,50";
+  if(G.lives<=0)endGame("ゲームオーバー");
+  return;
+ }
+ // ゴミ
+ const base=e.kind==="glow"?30:e.kind==="cardboard"?20:10;
+ G.trash++;addCombo();
+ let pts=Math.round(base*multiplier()*G.sk.scoreMult);
+ const it=equipped();if(it)pts+=it.scoreAdd;
+ G.score+=pts;sfx.trash(G.combo);
+ burst(x,y,G.fever>0?"hsl("+Math.floor(Math.random()*360)+",90%,72%)":"#b8f4ff",10+Math.min(G.combo,14),210);
+ popup(x,y-16,"+"+pts,pts>=60?"#ffd94d":"#ffffff",pts>=60?38:27);
+ if(!G.goalShown&&G.score>=G.st.target){G.goalShown=true;showCenter("★ 目標達成！ ★","#7dffb0");sfx.good();setTimeout(()=>{if(G&&!G.paused&&G.phase==="play")hideCenter();},1200);}
+}
+function updateGame(dt){
+ if(!G||G.paused||G.over)return;
+ if(G.phase==="count"){
+  G.countT+=dt;const n=3-Math.floor(G.countT);
+  if(G.countT<3){const label=String(n);if($("centerMsg").textContent!==label){showCenter(label);sfx.count(false);}}
+  else{G.phase="play";showCenter("スタート！","#7dffb0");sfx.count(true);setTimeout(()=>{if(G&&G.phase==="play"&&!G.paused)hideCenter();},650);}
+  return;
+ }
+ G.elapsed+=dt;G.timeLeft-=dt;
+ if(G.timeLeft<=0){G.timeLeft=0;updateHud();endGame("タイムアップ");return;}
+ if(G.combo>0){G.comboTimer-=dt;if(G.comboTimer<=0)resetCombo();}
+ if(G.fever>0)G.fever-=dt;
+ if(G.magnet>0)G.magnet-=dt;
+ if(G.slow>0)G.slow-=dt;
+ // 急流ラッシュ
+ if(G.st.surge){
+  if(G.surgeActive>0){G.surgeActive-=dt;if(G.surgeActive<=0)G.surgeT=11;}
+  else if(G.surgeWarn>0){G.surgeWarn-=dt;if(G.surgeWarn<=0){G.surgeActive=4.2;G.shake=Math.max(G.shake,.3);showCenter("⚡ 急流ラッシュ！ ⚡","#8fe3ff");setTimeout(()=>{if(G&&G.phase==="play"&&!G.paused)hideCenter();},900);}}
+  else{G.surgeT-=dt;if(G.surgeT<=0){G.surgeWarn=2;sfx.warn();showCenter("⚠ 急流が来る！ ⚠","#ffd94d");setTimeout(()=>{if(G&&G.phase==="play"&&!G.paused)hideCenter();},1500);}}
+ }
+ // 移動
+ const speedPx=G.perf.speed*92*(G.slow>0?.5:1);
+ let moveDir=0;
+ if(G.keys["arrowleft"]||G.keys["a"])moveDir-=1;
+ if(G.keys["arrowright"]||G.keys["d"])moveDir+=1;
+ const oldX=G.px;
+ if(moveDir!==0){G.px+=moveDir*speedPx*dt;G.targetX=G.px;}
+ else{const dx=G.targetX-G.px;const step=clamp(dx,-speedPx*1.9*dt,speedPx*1.9*dt);G.px+=step;}
+ G.px=clamp(G.px,44,VW-44);G.vx=dt>0?(G.px-oldX)/dt:0;
+ G.py=VH-Math.max(118,VH*.16);
+ // 出現
+ const rampD=G.elapsed/60,intervalRate=Math.max(.2,1/(1+rampD*1.5));
+ G.spawnT-=dt;
+ if(G.spawnT<=0){spawnEntity();G.spawnT=rand(.5,1.5)*G.st.interval*intervalRate;}
+ G.pickupT-=dt;
+ if(G.pickupT<=0){spawnPickup();G.pickupT=8*(1-.18*upLv("Lucky"))*rand(.7,1.3);}
+ // 敵・ゴミ更新
+ const catchHalf=34+G.perf.width*62;
+ for(const e of G.entities){
+  if(e.dead)continue;
+  e.y+=e.vy*dt;e.rot+=e.spin*dt;
+  if(G.st.wave)e.x=e.baseX+Math.sin(G.elapsed*1.7+e.seed)*G.st.wave*46;
+  if(e.chase)e.x+=clamp(G.px-e.x,-1,1)*G.st.chaseSpeed*58*dt;
+  if(G.magnet>0&&!e.kind.startsWith("pickup_")&&!["mud","rock","log","tire"].includes(e.kind)){
+   const dx=G.px-e.x,dy=(G.py-30)-e.y,d=Math.hypot(dx,dy);
+   if(d<300&&d>1){const pull=560*(1.2-d/300)*dt;e.x+=dx/d*pull;e.y+=dy/d*pull;e.baseX=e.x;}
+  }
+  e.x=clamp(e.x,30,VW-30);
+  const r=entityRadius(e);
+  if(Math.abs(e.x-G.px)<catchHalf+r*.55&&Math.abs(e.y-(G.py-28))<62+r*.5){e.dead=true;collect(e);if(G.over)break;}
+  else if(e.y>VH+60)e.dead=true;
+ }
+ G.entities=G.entities.filter(e=>!e.dead);
+ updateHud();
+}
+function updateHud(){
+ if(!G)return;
+ $("hudScoreVal").textContent=G.score;
+ $("hudTimeVal").textContent=Math.ceil(G.timeLeft);
+ $("timeBar").style.width=clamp(G.timeLeft/G.maxTime*100,0,100)+"%";
+ $("timeBar").style.background=G.timeLeft<=10?"linear-gradient(90deg,#ff5f5f,#ffb84d)":"linear-gradient(90deg,#37e08b,#b6ff5e)";
+ $("hudLife").textContent="♥".repeat(Math.max(0,G.lives))+(G.shield?" 🛡":"");
+ const clarity=Math.min(100,Math.round(G.score/G.st.target*100));
+ $("hudGoal").innerHTML=`${G.st.district}　目標 ${G.st.target}点<br>水質きれい度 ${clarity}%${G.score>=G.st.target?"　★CLEAR":"（あと"+(G.st.target-G.score)+"）"}`;
+ const comboEl=$("hudCombo");
+ if(G.combo>=2){comboEl.style.display="block";$("hudComboVal").textContent=G.combo;$("hudMult").textContent="×"+multiplier()+(G.fever>0?" FEVER":"");}
+ else comboEl.style.display="none";
+ const st=$("hudStatus");let status="";
+ if(G.fever>0)status="FEVER!! 残り"+G.fever.toFixed(1)+"秒";
+ else if(G.magnet>0)status="じしゃく "+G.magnet.toFixed(1)+"秒";
+ else if(G.slow>0)status="泥でスロー中…";
+ else if(G.surgeActive>0)status="⚡ 急流ラッシュ中！ ⚡";
+ st.style.display=status?"block":"none";st.textContent=status;
+}
+function endGame(title){
+ if(!G||G.over)return;G.over=true;hideCenter();
+ const score=G.score,st=G.st,idx=S.stage;
+ const newBest=score>S.high;if(newBest)S.high=score;
+ S.best[idx]=Math.max(S.best[idx]||0,score);
+ const cleared=score>=st.target;let newly=false;
+ if(cleared&&!S.cleared.includes(idx)){S.cleared.push(idx);newly=true;}
+ S.gamePt+=score;save();
+ const ratio=score/st.target,rank=ratio>=1.5?"S":ratio>=1?"A":ratio>=.7?"B":"C";
+ const clarity=Math.min(100,Math.round(ratio*100));
+ $("resultTitle").textContent=title+"　"+st.district;
+ const rankEl=$("resultRank");rankEl.textContent=rank;
+ rankEl.style.color=rank==="S"?"#ffd94d":rank==="A"?"#59ff99":rank==="B"?"#73d9ff":"#c7d6e4";
+ $("resultScore").textContent=score;
+ $("resultGoal").textContent=(cleared?"★ 目標 "+st.target+"点 クリア！ ★":"目標 "+st.target+"点（あと "+(st.target-score)+"点）")+(newBest?"　★ハイスコア更新！":"");
+ $("resultStats").innerHTML=`
+  <div class="card">最大コンボ<b>${G.bestCombo} COMBO</b></div>
+  <div class="card">水質きれい度<b>${clarity}%</b></div>
+  <div class="card">拾ったゴミ<b>${G.trash}こ</b></div>
+  <div class="card">ゲームポイント<b>+${score} pt</b></div>`;
+ const tr=$("resultTrivia");
+ if(cleared){tr.style.display="block";tr.innerHTML="<h3>金沢の用水豆知識</h3><p>"+st.trivia+"</p>"+(newly&&idx+1<STAGES.length?"<p class='statLine'>次の地区「"+STAGES[idx+1].district+"」が解放されました！</p>":"");}
+ else tr.style.display="none";
+ if(cleared)sfx.good();else sfx.bad();
+ burst(VW/2,VH*.35,"#ffd94d",40,300);
+ show("scrResult");
+}
+$("btnRetry").addEventListener("click",()=>{sfx.click();startGame(S.stage);});
+$("btnResultStage").addEventListener("click",()=>{sfx.click();renderStages();show("scrStage");});
+$("btnResultShop").addEventListener("click",()=>{sfx.click();renderShop();show("scrShop");});
+$("btnResultMenu").addEventListener("click",()=>{sfx.click();renderMenu();show("scrMenu");});
+
+/* ===== 描画 ===== */
+function drawBackground(dt){
+ const st=(G&&currentScreen==="game")?G.st:bgStage;
+ const g=ctx.createLinearGradient(0,0,0,VH);g.addColorStop(0,st.shallow);g.addColorStop(.55,st.deep);g.addColorStop(1,"#02182b");
+ ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);
+ // 光の筋
+ ctx.save();ctx.globalCompositeOperation="lighter";
+ for(let i=0;i<5;i++){
+  const x=VW*(.12+i*.19)+Math.sin(bgTime*.35+i*1.7)*36;
+  const lg=ctx.createLinearGradient(x,0,x+90,VH);
+  lg.addColorStop(0,"rgba(190,240,255,.20)");lg.addColorStop(1,"rgba(190,240,255,0)");
+  ctx.fillStyle=lg;ctx.beginPath();ctx.moveTo(x,-20);ctx.lineTo(x+64,-20);ctx.lineTo(x+190,VH);ctx.lineTo(x+40,VH);ctx.closePath();ctx.fill();
+ }
+ // 水面のきらめき（コースティクス風）
+ ctx.strokeStyle="rgba(190,245,255,.16)";ctx.lineWidth=2;
+ for(let i=0;i<26;i++){
+  const y=((i*97+bgTime*46)%(VH+80))-40,x=(i*173)%Math.max(VW,1)+Math.sin(bgTime+i)*22;
+  ctx.beginPath();ctx.arc(x,y,26+((i*13)%30),Math.PI*.15,Math.PI*.75);ctx.stroke();
+ }
+ ctx.restore();
+ // 両岸
+ const bank=ctx.createLinearGradient(0,0,54,0);bank.addColorStop(0,"rgba(46,94,62,.95)");bank.addColorStop(1,"rgba(46,94,62,0)");
+ ctx.fillStyle=bank;ctx.fillRect(0,0,54,VH);
+ const bank2=ctx.createLinearGradient(VW,0,VW-54,0);bank2.addColorStop(0,"rgba(46,94,62,.95)");bank2.addColorStop(1,"rgba(46,94,62,0)");
+ ctx.fillStyle=bank2;ctx.fillRect(VW-54,0,54,VH);
+ // 水草
+ ctx.strokeStyle="rgba(46,160,110,.75)";ctx.lineWidth=5;ctx.lineCap="round";
+ for(let i=0;i<14;i++){
+  const side=i%2===0,x=side?14+(i*29)%34:VW-14-(i*31)%34,h=70+((i*47)%90);
+  ctx.beginPath();ctx.moveTo(x,VH);
+  ctx.quadraticCurveTo(x+Math.sin(bgTime*1.3+i)*16,VH-h*.6,x+Math.sin(bgTime*1.3+i+1)*24,VH-h);ctx.stroke();
+ }
+ // 底の砂と石
+ ellipse(ctx,VW/2,VH+46,VW*.72,86,"rgba(214,192,140,.5)");
+ for(let i=0;i<18;i++){const x=(i*211)%Math.max(VW,1),y=VH-8-((i*37)%34);ellipse(ctx,x,y,14+((i*17)%22),8+((i*11)%9),"rgba(120,140,150,.55)");}
+ // 泡
+ for(const b of bubbles){
+  b.y-=b.s*dt;if(b.y<-.03){b.y=1.03;b.x=Math.random();}
+  const x=b.x*VW+Math.sin(bgTime*1.6+b.w)*12,y=b.y*VH;
+  ctx.beginPath();ctx.arc(x,y,b.r,0,Math.PI*2);
+  ctx.fillStyle="rgba(210,245,255,.16)";ctx.fill();
+  ctx.strokeStyle="rgba(220,250,255,.5)";ctx.lineWidth=1.2;ctx.stroke();
+  circle(ctx,x-b.r*.35,y-b.r*.35,b.r*.28,"rgba(255,255,255,.75)");
+ }
+ // 雨波紋
+ if(st.rain&&currentScreen==="game"&&Math.random()<dt*7)ripples.push({x:rand(30,VW-30),y:rand(60,VH-60),r:4,t:0});
+ for(let i=ripples.length-1;i>=0;i--){const r=ripples[i];r.t+=dt;r.r+=46*dt;
+  ctx.beginPath();ctx.ellipse(r.x,r.y,r.r,r.r*.42,0,0,Math.PI*2);
+  ctx.strokeStyle="rgba(210,245,255,"+Math.max(0,.55-r.t*.6)+")";ctx.lineWidth=2;ctx.stroke();
+  if(r.t>.9)ripples.splice(i,1);}
+}
+function drawEntity(e){
+ const c=ctx;c.save();c.translate(e.x,e.y);c.rotate(e.rot);
+ const bob=1+Math.sin(bgTime*3+e.seed)*.04;c.scale(bob,bob);
+ c.lineCap="round";c.lineJoin="round";
+ const aura=(col)=>{const g=c.createRadialGradient(0,0,4,0,0,46);g.addColorStop(0,col);g.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=g;c.beginPath();c.arc(0,0,46,0,Math.PI*2);c.fill();};
+ if(e.kind==="can"){
+  aura("rgba(90,255,170,.35)");
+  const cols=["#e05555","#3f9be0","#35b873","#f2a03d"];const col=cols[Math.floor(e.seed*10)%4];
+  c.fillStyle=col;rr(c,-15,-22,30,44,6);c.fill();c.fillStyle="rgba(255,255,255,.85)";rr(c,-15,-8,30,13,3);c.fill();
+  c.fillStyle="#cfdbe4";ellipse(c,0,-22,15,5,"#cfdbe4");c.strokeStyle="rgba(0,0,0,.25)";c.lineWidth=2;rr(c,-15,-22,30,44,6);c.stroke();
+ }else if(e.kind==="bottle"){
+  aura("rgba(90,255,170,.35)");
+  c.fillStyle="rgba(140,220,255,.85)";rr(c,-13,-8,26,34,9);c.fill();
+  c.beginPath();c.moveTo(-7,-8);c.lineTo(-5,-24);c.lineTo(5,-24);c.lineTo(7,-8);c.closePath();c.fill();
+  c.fillStyle="#2e7fd6";rr(c,-6,-30,12,8,2);c.fill();
+  c.fillStyle="rgba(255,255,255,.8)";rr(c,-13,2,26,12,3);c.fill();
+ }else if(e.kind==="bag"){
+  aura("rgba(90,255,170,.35)");
+  c.fillStyle="rgba(235,248,255,.92)";c.beginPath();c.moveTo(-8,-24);c.quadraticCurveTo(-30,-6,-24,16);c.quadraticCurveTo(-16,32,2,30);c.quadraticCurveTo(26,28,24,6);c.quadraticCurveTo(22,-14,8,-24);c.quadraticCurveTo(0,-30,-8,-24);c.fill();
+  c.strokeStyle="rgba(120,180,220,.8)";c.lineWidth=2.5;c.stroke();
+  c.beginPath();c.moveTo(-8,-24);c.quadraticCurveTo(0,-14,8,-24);c.stroke();
+ }else if(e.kind==="paper"){
+  aura("rgba(90,255,170,.35)");
+  c.fillStyle="#fff8e8";c.beginPath();c.moveTo(-20,-16);c.lineTo(14,-22);c.lineTo(22,12);c.lineTo(-10,22);c.closePath();c.fill();
+  c.strokeStyle="#cbb98a";c.lineWidth=2;c.stroke();
+  c.strokeStyle="rgba(120,140,160,.7)";for(let i=0;i<3;i++){c.beginPath();c.moveTo(-13,-8+i*9);c.lineTo(13,-11+i*9);c.stroke();}
+ }else if(e.kind==="cardboard"){
+  aura("rgba(255,210,80,.45)");
+  c.fillStyle="#c98d4e";rr(c,-27,-22,54,44,5);c.fill();
+  c.fillStyle="#b57a3c";rr(c,-27,-22,54,13,5);c.fill();
+  c.strokeStyle="#8a5a24";c.lineWidth=3;rr(c,-27,-22,54,44,5);c.stroke();
+  c.beginPath();c.moveTo(0,-22);c.lineTo(0,22);c.stroke();
+  c.fillStyle="#fff3b0";c.font="900 17px sans-serif";c.textAlign="center";c.fillText("+20",0,-30);
+ }else if(e.kind==="glow"){
+  aura("rgba(120,255,235,.65)");
+  const g=c.createRadialGradient(-6,-8,3,0,0,30);g.addColorStop(0,"#ffffff");g.addColorStop(.5,"#8ffce8");g.addColorStop(1,"#18b8a6");
+  c.fillStyle=g;c.beginPath();c.moveTo(0,-30);c.lineTo(9,-9);c.lineTo(30,-7);c.lineTo(14,6);c.lineTo(19,28);c.lineTo(0,15);c.lineTo(-19,28);c.lineTo(-14,6);c.lineTo(-30,-7);c.lineTo(-9,-9);c.closePath();c.fill();
+  c.fillStyle="#eafffb";c.font="900 17px sans-serif";c.textAlign="center";c.fillText("+30",0,-38);
+ }else if(e.kind==="mud"){
+  c.fillStyle="#6e4f2e";ellipse(c,0,4,32,21,"#6e4f2e");ellipse(c,-14,-6,19,13,"#7d5c36");ellipse(c,15,-4,17,12,"#5d4226");
+  circle(c,-8,2,4,"rgba(255,235,200,.35)");circle(c,12,8,3,"rgba(255,235,200,.3)");
+ }else if(e.kind==="rock"){
+  c.fillStyle="#7d8a96";c.beginPath();c.moveTo(-28,18);c.lineTo(-20,-14);c.lineTo(2,-26);c.lineTo(27,-8);c.lineTo(24,20);c.closePath();c.fill();
+  c.fillStyle="#97a6b2";c.beginPath();c.moveTo(-20,-14);c.lineTo(2,-26);c.lineTo(12,-4);c.lineTo(-8,4);c.closePath();c.fill();
+  c.strokeStyle="rgba(40,55,68,.6)";c.lineWidth=3;c.stroke();
+ }else if(e.kind==="log"){
+  c.fillStyle="#8a5a30";rr(c,-36,-14,72,28,13);c.fill();
+  c.strokeStyle="#6e451f";c.lineWidth=3;for(let i=-1;i<=1;i++){c.beginPath();c.moveTo(-30,i*8);c.quadraticCurveTo(0,i*8+4,30,i*8);c.stroke();}
+  ellipse(c,36,0,9,14,"#d9b47c");ellipse(c,36,0,5,8,"#b98d4e");
+ }else if(e.kind==="tire"){
+  c.fillStyle="#26313b";c.beginPath();c.arc(0,0,36,0,Math.PI*2);c.fill();
+  c.fillStyle="#54636f";c.beginPath();c.arc(0,0,19,0,Math.PI*2);c.fill();
+  c.fillStyle="#0d2739";c.beginPath();c.arc(0,0,12,0,Math.PI*2);c.fill();
+  c.strokeStyle="rgba(255,255,255,.25)";c.lineWidth=4;for(let i=0;i<8;i++){const a=i*Math.PI/4;c.beginPath();c.moveTo(Math.cos(a)*27,Math.sin(a)*27);c.lineTo(Math.cos(a)*35,Math.sin(a)*35);c.stroke();}
+ }else if(e.kind.startsWith("pickup_")){
+  const kind=e.kind.slice(7);
+  aura("rgba(255,230,140,.55)");
+  circle(c,0,0,30,"rgba(6,49,74,.82)");
+  c.strokeStyle="#ffd94d";c.lineWidth=3;c.beginPath();c.arc(0,0,30,0,Math.PI*2);c.stroke();
+  if(kind==="gold"){c.fillStyle="#ffd94d";c.font="900 34px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("★",0,2);}
+  else drawTool(c,0,0,.62,kind==="magnet"?"magnet":kind==="clock"?"clock":"heart",bgTime);
+  if(kind==="shield"){c.strokeStyle="#8fe3ff";c.lineWidth=5;c.beginPath();c.moveTo(0,-20);c.quadraticCurveTo(18,-14,17,2);c.quadraticCurveTo(16,16,0,24);c.quadraticCurveTo(-16,16,-17,2);c.quadraticCurveTo(-18,-14,0,-20);c.stroke();}
+ }
+ c.restore();
+}
+function drawGame(){
+ if(!G)return;
+ ctx.save();
+ if(G.shake>0){ctx.translate(rand(-1,1)*G.shake*16,rand(-1,1)*G.shake*12);}
+ for(const e of G.entities)drawEntity(e);
+ // 拾える幅の目安（うっすら）
+ const catchHalf=34+G.perf.width*62;
+ ctx.fillStyle="rgba(160,240,255,.14)";
+ ctx.beginPath();ctx.ellipse(G.px,G.py+58,catchHalf,15,0,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle="rgba(160,240,255,.4)";ctx.lineWidth=2;ctx.stroke();
+ if(G.magnet>0){ctx.strokeStyle="rgba(255,140,220,.5)";ctx.lineWidth=3;ctx.beginPath();ctx.arc(G.px,G.py-20,74+Math.sin(bgTime*6)*8,0,Math.PI*2);ctx.stroke();}
+ if(G.shield){ctx.strokeStyle="rgba(140,227,255,.8)";ctx.lineWidth=4;ctx.beginPath();ctx.arc(G.px,G.py-6,74,0,Math.PI*2);ctx.stroke();}
+ const it=equipped();
+ const tool=it?it.icon:(G.sk.item==="ほうき"?"broom":G.sk.item==="トング"?"tongs":"net");
+ const tilt=clamp(G.vx/2600,-.22,.22);
+ drawCharacter(ctx,G.px,G.py,1.12,G.sk,tool,bgTime,tilt);
+ if(G.slow>0){ctx.fillStyle="rgba(140,105,60,.35)";ctx.beginPath();ctx.ellipse(G.px,G.py+58,58,16,0,0,Math.PI*2);ctx.fill();}
+ ctx.restore();
+ // 夜の視界
+ if(G.st.night){
+  const g=ctx.createRadialGradient(G.px,G.py-30,120,G.px,G.py-30,Math.max(VW,VH)*.62);
+  g.addColorStop(0,"rgba(2,6,24,0)");g.addColorStop(.55,"rgba(2,6,24,.45)");g.addColorStop(1,"rgba(1,3,16,.88)");
+  ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);
+  for(let i=0;i<22;i++){const x=(i*197+Math.sin(bgTime*.7+i)*40)%Math.max(VW,1),y=(i*131+Math.cos(bgTime*.9+i*2)*26)%Math.max(VH,1);
+   const tw=.35+.65*Math.abs(Math.sin(bgTime*2+i*1.7));circle(ctx,x,y,2.6,"rgba(220,255,150,"+(.75*tw)+")");}
+ }
+ if(G.fever>0){ctx.fillStyle="rgba(255,90,200,"+(.07+.04*Math.sin(bgTime*10))+")";ctx.fillRect(0,0,VW,VH);}
+ if(G.flash>0){ctx.fillStyle="rgba("+G.flashColor+","+(G.flash*.55)+")";ctx.fillRect(0,0,VW,VH);}
+}
+let lastT=performance.now();
+function loop(now){
+ requestAnimationFrame(loop);
+ let dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+ bgTime+=dt;
+ if(G&&currentScreen==="game"){if(G.shake>0)G.shake=Math.max(0,G.shake-dt*1.6);if(G.flash>0)G.flash=Math.max(0,G.flash-dt*1.8);updateGame(dt);}
+ drawBackground(dt);
+ if(G&&currentScreen==="game")drawGame();
+ // パーティクルとポップアップ
+ for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.t+=dt;if(p.t>p.life){particles.splice(i,1);continue;}
+  p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=240*dt;
+  ctx.globalAlpha=1-p.t/p.life;circle(ctx,p.x,p.y,p.r,p.color);ctx.globalAlpha=1;}
+ ctx.textAlign="center";ctx.textBaseline="middle";
+ for(let i=popups.length-1;i>=0;i--){const p=popups[i];p.t+=dt;if(p.t>1){popups.splice(i,1);continue;}
+  ctx.globalAlpha=1-p.t*p.t;ctx.font="900 "+p.size+"px sans-serif";
+  ctx.lineWidth=5;ctx.strokeStyle="rgba(3,38,60,.75)";ctx.strokeText(p.text,p.x,p.y-p.t*64);
+  ctx.fillStyle=p.color;ctx.fillText(p.text,p.x,p.y-p.t*64);ctx.globalAlpha=1;}
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
