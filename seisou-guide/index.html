@@ -133,6 +133,12 @@ footer{margin-top:90px;padding:44px 0 54px;border-top:1px solid var(--line);back
 .btn-play .tri{width:0;height:0;border-left:16px solid #43300a;border-top:10px solid transparent;border-bottom:10px solid transparent}
 .btn-play:after{content:"";position:absolute;inset:-6px;border-radius:999px;border:2px solid rgba(255,223,138,.75);animation:pulseRing 2.2s ease-out infinite;pointer-events:none}
 @keyframes pulseRing{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.09,1.22)}}
+.btn-unity{padding:20px 34px;font-size:clamp(18px,2.6vw,23px);letter-spacing:.04em;color:#eafffb;background:linear-gradient(180deg,rgba(23,122,140,.92),rgba(7,63,86,.95));border:2px solid rgba(242,193,78,.75);box-shadow:0 8px 0 rgba(3,32,47,.85),0 24px 48px rgba(10,90,120,.4),inset 0 2px 0 rgba(255,255,255,.25)}
+.btn-unity:hover{transform:translateY(-3px);text-decoration:none;box-shadow:0 11px 0 rgba(3,32,47,.85),0 32px 56px rgba(10,90,120,.5),inset 0 2px 0 rgba(255,255,255,.25)}
+.btn-unity:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(3,32,47,.85),0 14px 30px rgba(10,90,120,.4)}
+.play-choice{margin-top:16px;font-size:14px;font-weight:800;color:var(--muted);line-height:1.7}
+.play-choice b{color:#c9f5ff}
+.play-choice .sep{margin:0 8px;color:rgba(151,225,245,.45)}
 .play-note{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .play-note span{font-size:13px;font-weight:800;color:#c9f5ff;border:1px solid var(--line);background:rgba(255,255,255,.06);padding:5px 13px;border-radius:999px}
 .hero-stats{margin:40px 0 0;max-width:none}
@@ -194,7 +200,8 @@ body{padding-bottom:0}
   <span class="eyebrow">KANAZAWA WATERWAYS GUIDE</span>
   <h1>清掃シミュレーター<br>攻略ガイド</h1>
   <p class="lead">流れてくるゴミを拾い、泥と障害物をかわして、金沢の用水をきれいにしよう。ブラウザ版はそのまま携帯で遊べます。ステージ・キャラ・道具の実データも、遊ぶ前に全部チェックできます。</p>
-  <div class="hero-cta"><a class="btn-play" href="https://yuta1915.github.io/seisou-game/"><span class="tri" aria-hidden="true"></span>今すぐプレイ</a><a class="btn btn-ghost" href="#how">遊び方を見る</a></div>
+  <div class="hero-cta"><a class="btn-play" href="https://yuta1915.github.io/seisou-game/"><span class="tri" aria-hidden="true"></span>今すぐプレイ（HTML版）</a><a class="btn btn-unity" href="https://yuta1915.github.io/seisou-unity/">Unity版で遊ぶ</a><a class="btn btn-ghost" href="#how">遊び方を見る</a></div>
+  <p class="play-choice"><b>HTML版</b>＝携帯ですぐ遊べる・軽い<span class="sep">／</span><b>Unity版</b>＝本家、パソコン推奨（読み込みに少し時間がかかります）</p>
   <div class="play-note"><span>無料</span><span>インストール不要</span><span>携帯・パソコン対応</span><span>指でなぞって操作</span></div>
   <div class="hero-stats">
    <div class="stat"><b data-count="8">8</b><span>金沢の地区ステージ</span></div>
