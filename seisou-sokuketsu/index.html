@@ -51,7 +51,7 @@
   <div id="ask">
     <h1>画像による関心度の違い</h1>
     <p class="lead">直感で選んでください</p>
-    <p class="q">いまの清掃ゲームの画面と実際の用水の画像で、どちらの方が金沢用水に関心を持てそうですか</p>
+    <p class="q">いまの清掃ゲームの画面と、背景を実際の用水の画像にした清掃ゲームの画面で、どちらの方が金沢用水に関心を持てそうですか</p>
     <div class="examples">
       <figure>
         <div class="mock">
@@ -124,16 +124,56 @@
       </figure>
       <figure>
         <div class="mock">
-          <img src="https://images.pexels.com/photos/12430629/pexels-photo-12430629.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="森の滝の写真を使ったゲーム画面の見本">
-          <div class="ttl">清掃シミュレーター</div>
-          <div class="start">スタート</div>
+          <img src="https://images.pexels.com/photos/12430629/pexels-photo-12430629.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="背景を実際の用水の写真にした清掃ゲーム画面の見本">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="背景を実際の用水の写真にした清掃ゲーム画面の見本" style="position:absolute;inset:0;width:100%;height:100%;display:block">
+            <!-- 流れてくるゴミ -->
+            <g>
+              <rect x="188" y="66" width="20" height="30" rx="4" fill="#e53935"/>
+              <rect x="188" y="74" width="20" height="7" fill="#ffffff"/>
+              <ellipse cx="198" cy="66" rx="10" ry="4" fill="#cfd8dc"/>
+            </g>
+            <g transform="rotate(24 232 140)">
+              <rect x="222" y="122" width="20" height="38" rx="8" fill="#b3e5fc" opacity=".95"/>
+              <rect x="228" y="112" width="8" height="12" fill="#29b6f6"/>
+              <rect x="222" y="136" width="20" height="10" fill="#0288d1"/>
+            </g>
+            <g>
+              <rect x="164" y="150" width="36" height="26" rx="3" fill="#c98d4b"/>
+              <path d="M164 163 H200 M182 150 V176" stroke="#a06a2c" stroke-width="3"/>
+            </g>
+            <circle cx="240" cy="206" r="17" fill="none" stroke="#37474f" stroke-width="10"/>
+            <g>
+              <path d="M176 104 q14 -16 30 -4 q4 16 -10 22 q-18 4 -22 -12 Z" fill="#eceff1"/>
+              <path d="M184 104 q8 6 16 2" stroke="#b0bec5" stroke-width="3" fill="none"/>
+            </g>
+            <!-- キャラクター -->
+            <g>
+              <circle cx="200" cy="238" r="17" fill="#ffd9b3"/>
+              <path d="M183 234 a17 17 0 0 1 34 0 Z" fill="#1565c0"/>
+              <rect x="180" y="232" width="40" height="6" rx="3" fill="#0d47a1"/>
+              <circle cx="194" cy="242" r="2.4" fill="#263238"/>
+              <circle cx="206" cy="242" r="2.4" fill="#263238"/>
+              <path d="M195 249 q5 4 10 0" stroke="#263238" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <path d="M182 300 v-26 a18 14 0 0 1 36 0 v26 Z" fill="#fb8c00"/>
+              <path d="M216 272 L248 252" stroke="#ffd9b3" stroke-width="9" stroke-linecap="round"/>
+              <path d="M248 252 L262 238" stroke="#6d4c41" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="272" cy="228" r="17" fill="rgba(255,255,255,.35)" stroke="#37474f" stroke-width="4"/>
+              <path d="M258 218 L286 238 M286 218 L258 238" stroke="#90a4ae" stroke-width="2"/>
+            </g>
+            <text x="152" y="222" font-size="21" font-weight="800" fill="#fff176"
+              stroke="#0277bd" stroke-width="4" paint-order="stroke">+10</text>
+            <!-- 上部表示 -->
+            <rect x="0" y="0" width="400" height="38" fill="rgba(8,47,73,.78)"/>
+            <text x="14" y="26" font-size="19" font-weight="800" fill="#ffffff">スコア 120</text>
+            <text x="386" y="26" font-size="19" font-weight="800" fill="#ffffff" text-anchor="end">のこり 45秒</text>
+          </svg>
         </div>
-        <figcaption>実際の用水</figcaption>
+        <figcaption>背景が実際の用水</figcaption>
       </figure>
     </div>
     <p class="credit">写真: Otto Rhino / Pexels</p>
     <button class="choice" data-i="0">いまの清掃ゲームの画面の方が関心を持てそう</button>
-    <button class="choice" data-i="1">実際の用水の画像の方が関心を持てそう</button>
+    <button class="choice" data-i="1">背景が実際の用水の画像の方が関心を持てそう</button>
     <button class="choice" data-i="2">どちらも変わらない</button>
     <p id="total"></p>
   </div>
@@ -150,10 +190,10 @@
 <button id="tallyBtn">集計</button>
 
 <script>
-var KEY = "seisou-sokuketsu-votes-v3";
+var KEY = "seisou-sokuketsu-votes-v4";
 var LABELS = [
   "いまの清掃ゲームの画面の方が関心を持てそう",
-  "実際の用水の画像の方が関心を持てそう",
+  "背景が実際の用水の画像の方が関心を持てそう",
   "どちらも変わらない"
 ];
 
