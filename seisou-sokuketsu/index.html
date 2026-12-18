@@ -8,23 +8,23 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;background:#f4f8fa;color:#17303c;
     font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif}
-  main{max-width:640px;margin:0 auto;padding:18px 16px 64px;text-align:center}
+  main{max-width:760px;margin:0 auto;padding:18px 16px 64px;text-align:center}
   h1{font-size:clamp(23px,6vw,34px);margin:0 0 4px}
   .lead{margin:0 0 10px;color:#4a6572;font-size:clamp(15px,4vw,18px)}
   .q{font-size:clamp(18px,4.8vw,25px);font-weight:700;line-height:1.55;margin:0 0 14px}
-  .examples{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 4px}
+  .examples{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 4px}
   .examples figure{margin:0}
   .mock{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;
     border:2px solid #b9cdd6;background:#3d8fb5}
   .mock img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .mock .ttl{position:absolute;left:0;right:0;top:12%;padding:0 4px;
-    font-size:clamp(15px,4.4vw,24px);font-weight:800;color:#fff;line-height:1.3;
+    font-size:clamp(11px,3.2vw,22px);font-weight:800;color:#fff;line-height:1.3;
     text-shadow:0 2px 6px rgba(0,40,60,.75)}
   .mock .start{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);
-    padding:6px 22px;font-size:clamp(13px,3.8vw,18px);font-weight:800;color:#fff;
+    padding:5px 16px;font-size:clamp(11px,3vw,17px);font-weight:800;color:#fff;
     background:#1faa59;border-radius:999px;box-shadow:0 3px 8px rgba(0,40,60,.4);
     white-space:nowrap}
-  .examples figcaption{margin-top:6px;font-size:clamp(15px,4vw,18px);font-weight:800}
+  .examples figcaption{margin-top:6px;font-size:clamp(12px,3.6vw,18px);line-height:1.35;font-weight:800}
   .credit{margin:2px 0 14px;text-align:right;color:#8aa3ae;font-size:11px}
   .choice{display:block;width:100%;margin:0 0 12px;padding:18px 14px;
     font-size:clamp(18px,4.8vw,24px);font-weight:700;line-height:1.5;
@@ -108,6 +108,75 @@
           <div class="start">スタート</div>
         </div>
         <figcaption>アニメ風の用水</figcaption>
+      </figure>
+      <figure>
+        <div class="mock">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="清掃ゲームのプレイ画面の見本" style="position:absolute;inset:0;width:100%;height:100%;display:block">
+            <defs>
+              <linearGradient id="gwater" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8fd8f2"/><stop offset="1" stop-color="#1479b8"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="300" fill="#4da95c"/>
+            <g fill="#2e7d46">
+              <circle cx="34" cy="70" r="34"/><circle cx="72" cy="48" r="28"/>
+              <circle cx="366" cy="66" r="34"/><circle cx="328" cy="44" r="28"/>
+              <circle cx="26" cy="180" r="30"/><circle cx="374" cy="186" r="30"/>
+            </g>
+            <g fill="#66bb6a">
+              <circle cx="52" cy="120" r="22"/><circle cx="348" cy="122" r="22"/>
+              <circle cx="40" cy="246" r="24"/><circle cx="362" cy="250" r="24"/>
+            </g>
+            <path d="M118 300 L168 0 H232 L282 300 Z" fill="url(#gwater)"/>
+            <path d="M118 300 L168 0 H182 L140 300 Z" fill="#9aa7b1"/>
+            <path d="M260 300 L220 0 H232 L282 300 Z" fill="#9aa7b1"/>
+            <g stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".7" fill="none">
+              <path d="M188 52 q12 -8 24 0"/><path d="M180 118 q14 -9 28 0"/>
+              <path d="M172 196 q16 -10 32 0"/><path d="M196 84 q10 -7 20 0"/>
+            </g>
+            <!-- 流れてくるゴミ -->
+            <g>
+              <rect x="188" y="66" width="20" height="30" rx="4" fill="#e53935"/>
+              <rect x="188" y="74" width="20" height="7" fill="#ffffff"/>
+              <ellipse cx="198" cy="66" rx="10" ry="4" fill="#cfd8dc"/>
+            </g>
+            <g transform="rotate(24 232 140)">
+              <rect x="222" y="122" width="20" height="38" rx="8" fill="#b3e5fc" opacity=".95"/>
+              <rect x="228" y="112" width="8" height="12" fill="#29b6f6"/>
+              <rect x="222" y="136" width="20" height="10" fill="#0288d1"/>
+            </g>
+            <g>
+              <rect x="164" y="150" width="36" height="26" rx="3" fill="#c98d4b"/>
+              <path d="M164 163 H200 M182 150 V176" stroke="#a06a2c" stroke-width="3"/>
+            </g>
+            <circle cx="240" cy="206" r="17" fill="none" stroke="#37474f" stroke-width="10"/>
+            <g>
+              <path d="M176 104 q14 -16 30 -4 q4 16 -10 22 q-18 4 -22 -12 Z" fill="#eceff1"/>
+              <path d="M184 104 q8 6 16 2" stroke="#b0bec5" stroke-width="3" fill="none"/>
+            </g>
+            <!-- キャラクター -->
+            <g>
+              <circle cx="200" cy="238" r="17" fill="#ffd9b3"/>
+              <path d="M183 234 a17 17 0 0 1 34 0 Z" fill="#1565c0"/>
+              <rect x="180" y="232" width="40" height="6" rx="3" fill="#0d47a1"/>
+              <circle cx="194" cy="242" r="2.4" fill="#263238"/>
+              <circle cx="206" cy="242" r="2.4" fill="#263238"/>
+              <path d="M195 249 q5 4 10 0" stroke="#263238" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <path d="M182 300 v-26 a18 14 0 0 1 36 0 v26 Z" fill="#fb8c00"/>
+              <path d="M216 272 L248 252" stroke="#ffd9b3" stroke-width="9" stroke-linecap="round"/>
+              <path d="M248 252 L262 238" stroke="#6d4c41" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="272" cy="228" r="17" fill="rgba(255,255,255,.35)" stroke="#37474f" stroke-width="4"/>
+              <path d="M258 218 L286 238 M286 218 L258 238" stroke="#90a4ae" stroke-width="2"/>
+            </g>
+            <text x="152" y="222" font-size="21" font-weight="800" fill="#fff176"
+              stroke="#0277bd" stroke-width="4" paint-order="stroke">+10</text>
+            <!-- 上部表示 -->
+            <rect x="0" y="0" width="400" height="38" fill="rgba(8,47,73,.78)"/>
+            <text x="14" y="26" font-size="19" font-weight="800" fill="#ffffff">スコア 120</text>
+            <text x="386" y="26" font-size="19" font-weight="800" fill="#ffffff" text-anchor="end">のこり 45秒</text>
+          </svg>
+        </div>
+        <figcaption>清掃ゲームの画面</figcaption>
       </figure>
     </div>
     <p class="credit">写真: Otto Rhino / Pexels</p>
