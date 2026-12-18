@@ -51,7 +51,7 @@
   <div id="ask">
     <h1>画像による関心度の違い</h1>
     <p class="lead">直感で選んでください</p>
-    <p class="q">実際の用水の画像を取り入れた場合と取り入れない場合で、どちらの方が金沢用水に関心を持てそうですか</p>
+    <p class="q">実際の用水の画像とアニメ風の用水の画像で、どちらの方が金沢用水に関心を持てそうですか</p>
     <div class="examples">
       <figure>
         <div class="mock">
@@ -59,19 +59,60 @@
           <div class="ttl">清掃シミュレーター</div>
           <div class="start">スタート</div>
         </div>
-        <figcaption>画像あり</figcaption>
+        <figcaption>実際の用水</figcaption>
       </figure>
       <figure>
         <div class="mock">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="アニメ風に描いた用水の見本" style="position:absolute;inset:0;width:100%;height:100%;display:block">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#7ecbf2"/><stop offset="1" stop-color="#dff4ff"/>
+              </linearGradient>
+              <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#9fdcf5"/><stop offset="1" stop-color="#1e8fc4"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="300" fill="url(#sky)"/>
+            <circle cx="338" cy="46" r="24" fill="#fff3a6"/>
+            <ellipse cx="70" cy="52" rx="46" ry="16" fill="#ffffff" opacity=".9"/>
+            <ellipse cx="105" cy="44" rx="34" ry="14" fill="#ffffff" opacity=".9"/>
+            <path d="M0 150 Q90 92 190 128 T400 118 V300 H0 Z" fill="#57b368"/>
+            <path d="M0 178 Q110 132 220 158 T400 150 V300 H0 Z" fill="#3f9e57"/>
+            <g fill="#2e7d46">
+              <circle cx="42" cy="128" r="30"/><circle cx="86" cy="112" r="36"/><circle cx="330" cy="108" r="38"/><circle cx="372" cy="130" r="30"/>
+            </g>
+            <g fill="#43a95e">
+              <circle cx="60" cy="108" r="24"/><circle cx="348" cy="90" r="26"/>
+            </g>
+            <g stroke="#6b4a2f" stroke-width="7" stroke-linecap="round">
+              <path d="M84 150 V196"/><path d="M332 146 V194"/>
+            </g>
+            <path d="M150 300 L188 168 H214 L256 300 Z" fill="url(#water)"/>
+            <path d="M150 300 L188 168 H196 L168 300 Z" fill="#8d99a6"/>
+            <path d="M238 300 L208 168 H214 L256 300 Z" fill="#8d99a6"/>
+            <g stroke="#6f7c88" stroke-width="3" fill="none">
+              <path d="M172 268 H236"/><path d="M180 232 H226"/><path d="M186 202 H218"/>
+              <path d="M188 300 L194 168"/><path d="M222 300 L210 168"/>
+            </g>
+            <g stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".85" fill="none">
+              <path d="M192 250 q10 -7 20 0"/><path d="M198 216 q8 -6 16 0"/><path d="M186 282 q12 -8 24 0"/>
+            </g>
+            <g fill="#ffffff">
+              <circle cx="38" cy="238" r="4"/><circle cx="70" cy="262" r="4"/><circle cx="330" cy="248" r="4"/><circle cx="360" cy="272" r="4"/>
+            </g>
+            <g fill="#ffd166">
+              <circle cx="52" cy="252" r="4"/><circle cx="344" cy="264" r="4"/>
+            </g>
+          </svg>
           <div class="ttl">清掃シミュレーター</div>
           <div class="start">スタート</div>
         </div>
-        <figcaption>画像なし</figcaption>
+        <figcaption>アニメ風の用水</figcaption>
       </figure>
     </div>
     <p class="credit">写真: Otto Rhino / Pexels</p>
-    <button class="choice" data-i="0">実際の用水の画像を取り入れた方が関心を持てそう</button>
-    <button class="choice" data-i="1">画像を取り入れない方が関心を持てそう</button>
+    <button class="choice" data-i="0">実際の用水の画像の方が関心を持てそう</button>
+    <button class="choice" data-i="1">アニメ風の用水の画像の方が関心を持てそう</button>
     <button class="choice" data-i="2">どちらも変わらない</button>
     <p id="total"></p>
   </div>
@@ -88,10 +129,10 @@
 <button id="tallyBtn">集計</button>
 
 <script>
-var KEY = "seisou-sokuketsu-votes-v1";
+var KEY = "seisou-sokuketsu-votes-v2";
 var LABELS = [
-  "実際の用水の画像を取り入れた方が関心を持てそう",
-  "画像を取り入れない方が関心を持てそう",
+  "実際の用水の画像の方が関心を持てそう",
+  "アニメ風の用水の画像の方が関心を持てそう",
   "どちらも変わらない"
 ];
 
