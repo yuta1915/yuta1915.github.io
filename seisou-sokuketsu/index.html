@@ -2,13 +2,23 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="速決アンケート">
+<meta name="theme-color" content="#f4f8fa">
 <title>画像による関心度の違い</title>
 <style>
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0;background:#f4f8fa;color:#17303c;
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;
+    -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  html,body{margin:0;padding:0;background:#f4f8fa;color:#17303c;height:100%;
+    overscroll-behavior:none;
     font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif}
-  main{max-width:760px;margin:0 auto;padding:18px 16px 64px;text-align:center}
+  body{position:fixed;inset:0;overflow:hidden;touch-action:manipulation}
+  main{max-width:760px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 64px;
+    text-align:center;height:100dvh;overflow:hidden}
+  img{-webkit-user-drag:none;pointer-events:none}
   h1{font-size:clamp(23px,6vw,34px);margin:0 0 4px}
   .lead{margin:0 0 10px;color:#4a6572;font-size:clamp(15px,4vw,18px)}
   .q{font-size:clamp(18px,4.8vw,25px);font-weight:700;line-height:1.55;margin:0 0 14px}
@@ -26,9 +36,16 @@
   .choice.hit{background:#2b7ea6;color:#fff}
   #total{color:#7a929e;font-size:14px;margin-top:6px}
   #tallyBtn{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));
-    padding:8px 14px;font-size:14px;color:#4a6572;background:#fff;
-    border:1px solid #b9cdd6;border-radius:999px;cursor:pointer}
-  #tally{display:none;text-align:left}
+    padding:8px 14px;font-size:13px;color:#7a929e;background:#fff;touch-action:none;
+    border:1px solid #b9cdd6;border-radius:999px;cursor:pointer;opacity:.85}
+  #tallyBtn.pressing{background:#d9eef7;color:#0d4a63}
+  #tally{display:none;text-align:left;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  @media (max-height:700px){
+    h1{font-size:22px}.lead{font-size:14px;margin-bottom:6px}
+    .q{font-size:17px;margin-bottom:8px}.credit{margin-bottom:8px}
+    .choice{padding:12px 10px;font-size:17px;margin-bottom:8px}
+    main{padding-top:10px}
+  }
   #tally h2{font-size:24px;text-align:center}
   #tally table{width:100%;border-collapse:collapse;font-size:17px;margin-bottom:20px}
   #tally td{padding:12px 6px;border-bottom:1px solid #d7e4ea;line-height:1.5}
@@ -71,7 +88,7 @@
     </div>
   </div>
 </main>
-<button id="tallyBtn">集計</button>
+<button id="tallyBtn" aria-label="集計を開く（長押し）">集計（長押し）</button>
 
 <script>
 var KEY = "seisou-sokuketsu-votes-v6";
@@ -124,7 +141,45 @@ function showTally(){
   tallyBtn.style.display = "none";
 }
 
-tallyBtn.addEventListener("click", showTally);
+// 集計は誤操作防止のため長押しでのみ開く
+var pressTimer = null;
+function cancelPress(){
+  if(pressTimer){ clearTimeout(pressTimer); pressTimer = null; }
+  tallyBtn.classList.remove("pressing");
+}
+tallyBtn.addEventListener("pointerdown", function(e){
+  e.preventDefault();
+  cancelPress();
+  tallyBtn.classList.add("pressing");
+  pressTimer = setTimeout(function(){ cancelPress(); showTally(); }, 1500);
+});
+["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+  tallyBtn.addEventListener(ev, cancelPress);
+});
+tallyBtn.addEventListener("click", function(e){ e.preventDefault(); });
+tallyBtn.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+
+// 回し渡し中の誤操作防止: 長押しメニュー・拡大・スクロールを止める
+document.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
+document.addEventListener("dblclick", function(e){ e.preventDefault(); });
+document.addEventListener("touchmove", function(e){
+  if(tallyEl.style.display !== "block") e.preventDefault();
+}, {passive:false});
+
+// 画面が暗くならないようにする（失敗しても投票には影響しない）
+var wakeLock = null;
+function requestWakeLock(){
+  if(!("wakeLock" in navigator) || wakeLock) return;
+  navigator.wakeLock.request("screen").then(function(lock){
+    wakeLock = lock;
+    lock.addEventListener("release", function(){ wakeLock = null; });
+  }).catch(function(){});
+}
+document.addEventListener("pointerdown", requestWakeLock);
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState === "visible") requestWakeLock();
+});
 document.getElementById("backBtn").addEventListener("click", function(){
   tallyEl.style.display = "none";
   askEl.style.display = "block";
