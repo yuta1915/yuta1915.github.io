@@ -8,11 +8,25 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;background:#f4f8fa;color:#17303c;
     font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif}
-  main{max-width:640px;margin:0 auto;padding:28px 18px 70px;text-align:center}
-  h1{font-size:clamp(24px,6vw,34px);margin:0 0 8px}
-  .lead{margin:0 0 20px;color:#4a6572;font-size:clamp(15px,4vw,18px)}
-  .q{font-size:clamp(19px,5vw,26px);font-weight:700;line-height:1.6;margin:0 0 24px}
-  .choice{display:block;width:100%;margin:0 0 14px;padding:22px 16px;
+  main{max-width:640px;margin:0 auto;padding:18px 16px 64px;text-align:center}
+  h1{font-size:clamp(23px,6vw,34px);margin:0 0 4px}
+  .lead{margin:0 0 10px;color:#4a6572;font-size:clamp(15px,4vw,18px)}
+  .q{font-size:clamp(18px,4.8vw,25px);font-weight:700;line-height:1.55;margin:0 0 14px}
+  .examples{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 4px}
+  .examples figure{margin:0}
+  .mock{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;
+    border:2px solid #b9cdd6;background:#3d8fb5}
+  .mock img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .mock .ttl{position:absolute;left:0;right:0;top:12%;padding:0 4px;
+    font-size:clamp(15px,4.4vw,24px);font-weight:800;color:#fff;line-height:1.3;
+    text-shadow:0 2px 6px rgba(0,40,60,.75)}
+  .mock .start{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);
+    padding:6px 22px;font-size:clamp(13px,3.8vw,18px);font-weight:800;color:#fff;
+    background:#1faa59;border-radius:999px;box-shadow:0 3px 8px rgba(0,40,60,.4);
+    white-space:nowrap}
+  .examples figcaption{margin-top:6px;font-size:clamp(15px,4vw,18px);font-weight:800}
+  .credit{margin:2px 0 14px;text-align:right;color:#8aa3ae;font-size:11px}
+  .choice{display:block;width:100%;margin:0 0 12px;padding:18px 14px;
     font-size:clamp(18px,4.8vw,24px);font-weight:700;line-height:1.5;
     color:#0d4a63;background:#fff;border:2px solid #2b7ea6;border-radius:14px;cursor:pointer}
   .choice:active{background:#d9eef7}
@@ -38,6 +52,24 @@
     <h1>画像による関心度の違い</h1>
     <p class="lead">直感で選んでください</p>
     <p class="q">実際の用水の画像を取り入れた場合と取り入れない場合で、どちらの方が金沢用水に関心を持てそうですか</p>
+    <div class="examples">
+      <figure>
+        <div class="mock">
+          <img src="https://images.pexels.com/photos/12430629/pexels-photo-12430629.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="森の滝の写真を使ったゲーム画面の見本">
+          <div class="ttl">清掃シミュレーター</div>
+          <div class="start">スタート</div>
+        </div>
+        <figcaption>画像あり</figcaption>
+      </figure>
+      <figure>
+        <div class="mock">
+          <div class="ttl">清掃シミュレーター</div>
+          <div class="start">スタート</div>
+        </div>
+        <figcaption>画像なし</figcaption>
+      </figure>
+    </div>
+    <p class="credit">写真: Otto Rhino / Pexels</p>
     <button class="choice" data-i="0">実際の用水の画像を取り入れた方が関心を持てそう</button>
     <button class="choice" data-i="1">画像を取り入れない方が関心を持てそう</button>
     <button class="choice" data-i="2">どちらも変わらない</button>
