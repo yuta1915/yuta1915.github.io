@@ -1,7 +1,12 @@
 {
-  "note": "ゲーム『襷 -Pass it on-』が読む。minVersion より古いバージョンは「アップデートしてください」と出て、遊べなくなる。ふだんは上げない(セーブがこわれるような大事な直しのときだけ)。message は、そのときに出す文。surveyUrl は、お客様アンケート(Google フォーム)のアドレス。1.0.4 から、ゲームの中にアンケートのお願いとボタンが出る。やめるときは \"\" にする。bugReportUrl は、不具合の報告(Google フォーム)のアドレス。1.1.2 から、設定の画面に「不具合を報告」のボタンが出る。アドレスの中の APPINFO は、アプリの番号・iPhone・学年・種目に置きかわる(事前入力の URL を使うとき)。やめるときは \"\" にする",
-  "minVersion": "1.2.0",
-  "message": "新しいバージョン 1.2.0 が出ました。App Store でアップデートしてから遊んでください(セーブはそのまま続きから遊べます)",
+  "note": "ゲーム『襷 -Pass it on-』が読む。minVersion より古いバージョンは「アップデートしてください」と出て、遊べなくなる。ふだんは上げない(セーブがこわれるような大事な直しのときだけ)。message は、そのときに出す文。surveyUrl は、お客様アンケート(Google フォーム)のアドレス。1.0.4 から、ゲームの中にアンケートのお願いとボタンが出る。やめるときは \"\" にする。bugReportUrl は、不具合の報告(Google フォーム)のアドレス。1.1.2 から、設定の画面に「不具合を報告」のボタンが出る。アドレスの中の APPINFO は、アプリの番号・iPhone・学年・種目に置きかわる(事前入力の URL を使うとき)。やめるときは \"\" にする。noticeId・noticeTitle・noticeBody・noticeStart・noticeEnd は、期間内に育成画面へ1回だけ出すお知らせ。消すときは noticeId を \"\" にする",
+  "minVersion": "1.2.1",
+  "message": "新しいバージョン 1.2.1 が出ました。App Store でアップデートしてから遊んでください(セーブはそのまま続きから遊べます)",
   "surveyUrl": "https://docs.google.com/forms/d/e/1FAIpQLScDrM6l9QleftmTEu-gi6rH8fUOHgstHmhFW2fDbneJadvxPw/viewform?v=1.1.0",
-  "bugReportUrl": "https://docs.google.com/forms/d/e/1FAIpQLScEaKdwr3bLziKPSf_ncEuRFn6DobFOeEDfNY2_oSdT0fRInw/viewform"
+  "bugReportUrl": "https://docs.google.com/forms/d/e/1FAIpQLScEaKdwr3bLziKPSf_ncEuRFn6DobFOeEDfNY2_oSdT0fRInw/viewform",
+  "noticeId": "release-1-2-1-20261228",
+  "noticeTitle": "1.2.1を公開しました!",
+  "noticeBody": "日本国際グランプリ、応援歌と実況の読み上げ、家族と大切な人の画面、通帳などを追加し、世界選手権などへ進めない問題も直しました。\n1月1日〜3日は課金セールを行います。お楽しみに!",
+  "noticeStart": "2026-12-28",
+  "noticeEnd": "2027-01-04"
 }
