@@ -4,9 +4,9 @@
   "message": "新しいバージョン 1.2.1 が出ました。App Store でアップデートしてから遊んでください(セーブはそのまま続きから遊べます)",
   "surveyUrl": "https://docs.google.com/forms/d/e/1FAIpQLScDrM6l9QleftmTEu-gi6rH8fUOHgstHmhFW2fDbneJadvxPw/viewform?v=1.1.0",
   "bugReportUrl": "https://docs.google.com/forms/d/e/1FAIpQLScEaKdwr3bLziKPSf_ncEuRFn6DobFOeEDfNY2_oSdT0fRInw/viewform",
-  "noticeId": "release-1-2-1-20261228",
-  "noticeTitle": "1.2.1を公開しました!",
-  "noticeBody": "日本国際グランプリ、応援歌と実況の読み上げ、家族と大切な人の画面、通帳などを追加しました。\n1月1日〜3日は課金セールを行います。お楽しみに!\nバグ・不具合の報告やご希望は、設定から承っています。",
-  "noticeStart": "2026-12-28",
-  "noticeEnd": "2027-01-04"
+  "noticeId": "sale-2027-newyear",
+  "noticeTitle": "お正月セール開催中!(1月3日まで)",
+  "noticeBody": "課金がまとめてお得になっています。\n月額パスは、初めての人は最初の1か月380円です(2か月目から月480円・自動更新)。いま月額パスに入っている方も、つぎの更新から月480円になります。課金画面の右はし「パス・セット・限定」から見られます。\nセールの値段は、課金画面や購入の確認画面で見られます。",
+  "noticeStart": "2027-01-01",
+  "noticeEnd": "2027-01-03"
 }
