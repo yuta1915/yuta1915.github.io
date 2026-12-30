@@ -4,9 +4,9 @@
   "message": "新しいバージョン 1.2.1 が出ました。App Store でアップデートしてから遊んでください(セーブはそのまま続きから遊べます)",
   "surveyUrl": "https://docs.google.com/forms/d/e/1FAIpQLScDrM6l9QleftmTEu-gi6rH8fUOHgstHmhFW2fDbneJadvxPw/viewform?v=1.1.0",
   "bugReportUrl": "https://docs.google.com/forms/d/e/1FAIpQLScEaKdwr3bLziKPSf_ncEuRFn6DobFOeEDfNY2_oSdT0fRInw/viewform",
-  "noticeId": "sale-2027-newyear",
-  "noticeTitle": "お正月セール開催中!(1月3日まで)",
-  "noticeBody": "課金がまとめてお得です。\n月額パスは、初めての人は最初の1か月380円です(2か月目から月480円・自動更新)。いま月額パスに入っている方も、つぎの更新から月480円になります。課金画面の「パス・セット・限定」から。\n【大事】「広告を消す」は2月で販売終了。買った方はずっと使えます。",
-  "noticeStart": "2027-01-01",
-  "noticeEnd": "2027-01-03"
+  "noticeId": "noads-end-20270104",
+  "noticeTitle": "大事なお知らせ:「広告を消す」の販売を終わります",
+  "noticeBody": "買い切りの「広告を消す」は、2月4日以降のアップデートで販売を終わります。\n【もう買った方】これからも、ずっと広告なしで遊べます。\n広告なしで遊べる月額パス(月480円・自動更新)もあります。\nいつも応援ありがとうございます。",
+  "noticeStart": "2027-01-04",
+  "noticeEnd": "2027-02-03"
 }
